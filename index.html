@@ -212,6 +212,18 @@ const list = t => Object.entries(S)
   .map(([id, v]) => ({ id, ...v }))
   .sort((a, b) => (b.created || 0) - (a.created || 0));
 
+function sbHeaders(extra = {}) {
+  const h = {
+    'apikey': SUPABASE_KEY,
+    ...extra
+  };
+  // Only add Bearer header for legacy JWT keys (eyJ...), not sb_publishable_...
+  if (SUPABASE_KEY.startsWith('eyJ') && !h['Authorization']) {
+    h['Authorization'] = `Bearer ${SUPABASE_KEY}`;
+  }
+  return h;
+}
+
 async function put(id, data) {
   const prev = S[id];
   const merged = { ...(prev || {}), ...data };
@@ -220,26 +232,15 @@ async function put(id, data) {
   if (mode !== 'cloud') { cache(); return true; }
   setStatus('sync');
   try {
-    if (sb) {
-      const { error } = await sb.from(TABLE).upsert({
-        id,
-        data: merged,
-        updated_at: new Date().toISOString()
-      }, { onConflict: 'id' });
-      if (error) throw error;
-    } else {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?on_conflict=id`, {
-        method: 'POST',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`,
-          'Content-Type': 'application/json',
-          'Prefer': 'resolution=merge-duplicates,return=minimal'
-        },
-        body: JSON.stringify([{ id, data: merged, updated_at: new Date().toISOString() }])
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
-    }
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?on_conflict=id`, {
+      method: 'POST',
+      headers: sbHeaders({
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates,return=minimal'
+      }),
+      body: JSON.stringify([{ id, data: merged, updated_at: new Date().toISOString() }])
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
     cache();
     setStatus('ok');
     return true;
@@ -260,19 +261,11 @@ async function rm(id) {
   if (mode !== 'cloud') { cache(); return; }
   setStatus('sync');
   try {
-    if (sb) {
-      const { error } = await sb.from(TABLE).delete().eq('id', id);
-      if (error) throw error;
-    } else {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?id=eq.${encodeURIComponent(id)}`, {
-        method: 'DELETE',
-        headers: {
-          'apikey': SUPABASE_KEY,
-          'Authorization': `Bearer ${SUPABASE_KEY}`
-        }
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
-    }
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?id=eq.${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: sbHeaders()
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
     cache();
     setStatus('ok');
   } catch (e) {
@@ -285,23 +278,13 @@ async function rm(id) {
 }
 
 async function fetchAll() {
-  let rows = [];
-  if (sb) {
-    const { data, error } = await sb.from(TABLE).select('id, data');
-    if (error) throw error;
-    rows = data || [];
-  } else {
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?select=id,data`, {
-      headers: {
-        'apikey': SUPABASE_KEY,
-        'Authorization': `Bearer ${SUPABASE_KEY}`
-      }
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
-    rows = await res.json();
-  }
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?select=id,data&order=updated_at.desc`, {
+    headers: sbHeaders()
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+  const rows = await res.json();
   const next = {};
-  for (const row of rows) {
+  for (const row of (rows || [])) {
     if (row && row.id && row.data && typeof row.data === 'object') {
       next[row.id] = row.data;
     }
@@ -311,49 +294,25 @@ async function fetchAll() {
   render();
 }
 
-async function loadSupabaseClient() {
-  const urls = [
-    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm',
-    'https://esm.sh/@supabase/supabase-js@2'
-  ];
-  for (const u of urls) {
-    try {
-      const mod = await import(u);
-      if (mod && typeof mod.createClient === 'function') {
-        return mod.createClient(SUPABASE_URL, SUPABASE_KEY, {
-          realtime: { params: { eventsPerSecond: 10 } }
-        });
-      }
-    } catch (e) {
-      console.warn('Supabase client import failed for', u, e);
-    }
-  }
-  return null;
-}
-
+let pollTimer = null;
 async function connect() {
   setStatus('sync');
   try {
-    if (!sb) sb = await loadSupabaseClient();
     await fetchAll();
     mode = 'cloud';
     setStatus('ok');
 
-    if (sb) {
-      sb.channel('lw_items_realtime')
-        .on('postgres_changes', { event: '*', schema: 'public', table: TABLE }, payload => {
-          if (payload.eventType === 'DELETE' && payload.old?.id) {
-            delete S[payload.old.id];
-          } else if (payload.new?.id && payload.new?.data) {
-            S[payload.new.id] = payload.new.data;
-          }
-          cache();
-          render();
+    if (!pollTimer) {
+      pollTimer = setInterval(async () => {
+        if (!navigator.onLine || document.hidden) return;
+        try {
+          await fetchAll();
+          mode = 'cloud';
           setStatus('ok');
-        })
-        .subscribe(status => {
-          if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') setStatus('off');
-        });
+        } catch (e) {
+          setStatus('off');
+        }
+      }, 6000);
     }
   } catch (e) {
     console.error('Supabase connect error:', e);
@@ -397,22 +356,12 @@ const toData = b => new Promise((res, rej) => {
 
 async function uploadToBucket(blob, path) {
   if (mode !== 'cloud') return await toData(blob);
-  if (sb) {
-    const { error } = await sb.storage.from(BUCKET).upload(path, blob, {
-      contentType: 'image/jpeg',
-      upsert: true
-    });
-    if (error) throw error;
-    return path;
-  }
   const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${encodeURI(path)}`, {
     method: 'POST',
-    headers: {
-      'apikey': SUPABASE_KEY,
-      'Authorization': `Bearer ${SUPABASE_KEY}`,
+    headers: sbHeaders({
       'Content-Type': 'image/jpeg',
       'x-upsert': 'true'
-    },
+    }),
     body: blob
   });
   if (!res.ok) throw new Error(`Storage HTTP ${res.status}: ${await res.text()}`);
@@ -420,11 +369,19 @@ async function uploadToBucket(blob, path) {
 }
 
 async function removeFromBucket(paths) {
-  if (mode !== 'cloud' || !sb) return;
+  if (mode !== 'cloud') return;
   const clean = (paths || []).filter(p => p && !isUrl(p));
   if (!clean.length) return;
-  const { error } = await sb.storage.from(BUCKET).remove(clean);
-  if (error) console.warn('Storage delete warning:', error);
+  try {
+    const res = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}`, {
+      method: 'DELETE',
+      headers: sbHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ prefixes: clean })
+    });
+    if (!res.ok) console.warn('Storage delete warning:', await res.text());
+  } catch (e) {
+    console.warn('Storage delete error:', e);
+  }
 }
 
 async function pickSingle(key, file) {
