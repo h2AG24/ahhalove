@@ -285,6 +285,9 @@ h3{font:700 20px/1.25 'Playfair Display','Noto Sans Myanmar',serif;margin:0}
 .field span{font-size:13.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .field span.dim{color:var(--muted);opacity:.75;font-style:italic}
 
+/* Notification destination highlight */
+.noti-highlight{position:relative!important;z-index:2!important;border-color:#f06b9a!important;box-shadow:0 0 0 3px rgba(240,107,154,.28),0 12px 34px rgba(210,66,124,.24)!important;background:linear-gradient(135deg,rgba(255,226,238,.96),rgba(255,244,248,.96))!important;animation:notiPulse 1.8s ease-in-out 2}
+@keyframes notiPulse{0%,100%{box-shadow:0 0 0 3px rgba(240,107,154,.22),0 12px 34px rgba(210,66,124,.18)}50%{box-shadow:0 0 0 7px rgba(240,107,154,.35),0 16px 40px rgba(210,66,124,.3)}}
 /* Future Plans */
 .future-list,.letter-list{display:grid;gap:12px}
 .future-item{
@@ -1292,16 +1295,17 @@ function startRealtimeSync() {
           if (db) await put(k, v);
           changed = true;
           changedKeys.push(k);
-          changedDetails.push({ key:k, before:previousValue, after:v });
+          changedDetails.push(buildNotificationDetail(k, previousValue, v));
         }
       }
       for (const k of Object.keys(records)) {
         if (remote[k] === undefined && !(k in defaults)) {
+          const previousValue = records[k];
           delete records[k];
           if (db) await del(k);
           changed = true;
           changedKeys.push(k);
-          changedDetails.push({ key:k, before:undefined, after:undefined, deleted:true });
+          changedDetails.push(buildNotificationDetail(k, previousValue, undefined, true));
         }
       }
       for (const [k, v] of Object.entries(defaults)) {
@@ -1501,7 +1505,7 @@ function renderPlans(){
   if(!items.length){el.innerHTML='<div class="empty">No matching plans found. Add a little dream together.</div>';return}
   const checkSvg='<svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
   const trashSvg='<svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
-  el.innerHTML=items.map(p=>`<div class="future-item ${p.done?'done':''}"><div><div class="future-title"><strong>${escapeHTML(p.title)}</strong></div><div class="future-meta">${p.date?new Date(p.date+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'Someday'} ${p.note?' · '+escapeHTML(p.note):''}</div></div><div style="display:flex;gap:6px;flex-shrink:0"><button class="soft sm" onclick="togglePlan('${p.id}')">${p.done?'Undo':checkSvg+' Done'}</button><button class="danger sm icon-btn" onclick="deletePlan('${p.id}')" aria-label="Delete">${trashSvg}</button></div></div>`).join('');
+  el.innerHTML=items.map(p=>`<div class="future-item ${p.done?'done':''}" data-noti-id="${escapeHTML(p.id)}"><div><div class="future-title"><strong>${escapeHTML(p.title)}</strong></div><div class="future-meta">${p.date?new Date(p.date+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'Someday'} ${p.note?' · '+escapeHTML(p.note):''}</div></div><div style="display:flex;gap:6px;flex-shrink:0"><button class="soft sm" onclick="togglePlan('${p.id}')">${p.done?'Undo':checkSvg+' Done'}</button><button class="danger sm icon-btn" onclick="deletePlan('${p.id}')" aria-label="Delete">${trashSvg}</button></div></div>`).join('');
 }
 document.getElementById('futureForm').onsubmit=async e=>{e.preventDefault();records.plans=records.plans||[];records.plans.push({id:crypto.randomUUID(),title:futureTitle.value,date:futureDate.value,note:futureNote.value,done:false});await save('plans',records.plans);renderPlans();e.target.reset();closeModal('futureModal');showToast('Plan added')};
 async function togglePlan(id){const p=(records.plans||[]).find(x=>x.id===id);if(p){p.done=!p.done;await save('plans',records.plans);renderPlans()}}
@@ -1532,7 +1536,7 @@ function renderAlbums(){
   el.innerHTML=albs.map(a=>{
     const pics=records['photos_'+a.id]||[];
     const cover=a.customCover || pics[0]?.image || '';
-    return `<div class="album-card">
+    return `<div class="album-card" data-noti-id="${escapeHTML(a.id)}">
       <button class="album-open" onclick="openAlbum('${a.id}')">
         ${cover?`<img class="album-cover" src="${cover}" alt="">`:`<div class="album-cover-ph">${imgSvg}</div>`}
         <strong>${escapeHTML(a.name)}</strong>
@@ -1658,7 +1662,7 @@ function renderPhotos(){
   el.innerHTML=pics.map((p,i)=>{
     const cf=resolveCaptionFont(p.font);
     const isFav=!!p.fav;
-    return `<div class="polaroid">
+    return `<div class="polaroid" data-noti-id="${escapeHTML(p.id)}">
       <button class="fav-star ${isFav?'active':''}" onclick="toggleFavoritePhoto('${p.id}')" title="Favorite">${isFav?'★ Fav':'☆ Fav'}</button>
       <img src="${p.image}" alt="Memory" onclick="openLightbox(${i})">
       <div class="polaroid-note" style="font-family:${cf.fam};font-size:${cf.sz};font-style:${cf.st};font-weight:${cf.wt}">${escapeHTML(p.note||'A little moment with you')}</div>
@@ -1870,7 +1874,7 @@ function renderLetters(){
         <button type="submit" class="primary sm">Reply</button>
       </form>
     </div>`;
-    return `<article class="letter ${l.pinned?'pinned':''}">
+    return `<article data-noti-id="${escapeHTML(l.id)}" class="letter ${l.pinned?'pinned':''}">
       <div class="letter-head">
         <div class="badges-row">
           <div class="letter-to">From ${escapeHTML(l.from)} to ${escapeHTML(l.to)}</div>
@@ -1905,7 +1909,7 @@ function renderSpecialDates(){
     const d=new Date((s.date||'')+'T00:00:00');
     const diffDays=isNaN(d.getTime())?0:Math.round((today-d)/86400000);
     const label=diffDays>=0?(diffDays+' days ago'):(Math.abs(diffDays)+' days left');
-    return `<div class="sp-item">
+    return `<div class="sp-item" data-noti-id="${escapeHTML(s.id)}">
       <div>
         <b>${escapeHTML(s.title)}</b>
         <div class="future-meta">${isNaN(d.getTime())?'':d.toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'})}</div>
@@ -2009,48 +2013,68 @@ function saveNotiHistory(){
   try { localStorage.setItem(NOTI_LOG_KEY, JSON.stringify(notiHistory.slice(0, 40))); } catch(e) {}
 }
 
-function notificationTarget(key){
-  if(key==='albums' || key.startsWith('photos_')) return {page:'gallery', label:'Open Gallery'};
-  if(key==='letters') return {page:'paradise', label:'Open Paradise'};
-  if(key==='plans') return {page:'home', tab:'future', label:'Open Future Plans'};
-  if(key==='specialDates') return {page:'days', label:'Open Our Days'};
-  return {page:'home', label:'Open Home'};
+function notificationTarget(key, detail={}){
+  const itemId=detail.itemId||null;
+  if(key==='albums') return {page:'gallery',itemId,label:'Open Album'};
+  if(key.startsWith('photos_')) return {page:'gallery',albumId:key.slice(7),itemId,label:'Open Photo'};
+  if(key==='letters') return {page:'paradise',itemId,label:'Open Letter'};
+  if(key==='plans') return {page:'home',tab:'future',itemId,label:'Open Future Plan'};
+  if(key==='specialDates') return {page:'days',itemId,label:'Open Special Date'};
+  return {page:'home',itemId,label:'Open Home'};
 }
 function readableKey(key){
-  if(key==='mood') return 'Vibe / Mood';
+  if(key==='mood') return 'Shared Vibe / Mood';
   if(key==='kokoeProfile') return "Kokoe’s profile";
   if(key==='thelProfile') return "Thel’s profile";
-  if(key==='plans') return 'Future plans';
-  if(key==='albums') return 'Albums';
-  if(key==='letters') return 'Love letters (letter, reaction or reply)';
-  if(key==='specialDates') return 'Special dates';
-  if(key.startsWith('photos_')) return 'Gallery photos';
+  if(key==='plans') return 'Future plan';
+  if(key==='albums') return 'Album';
+  if(key==='letters') return 'Letter';
+  if(key==='specialDates') return 'Special date';
+  if(key.startsWith('photos_')) return 'Photo';
   if(key==='couplePhotoData') return 'Couple photo';
   if(key==='kokoePhotoData') return "Kokoe’s profile photo";
   if(key==='thelPhotoData') return "Thel’s profile photo";
   if(key.endsWith('PhotoData')) return 'Profile photo';
   return key;
 }
-function describeChange(detail){
-  const key=detail.key, name=readableKey(key);
-  if(detail.deleted) return `Removed ${name}`;
-  if(key==='mood') return 'Changed the shared Vibe / Mood';
-  if(key==='kokoeProfile' || key==='thelProfile'){
-    const before=detail.before||{}, after=detail.after||{};
-    const changed=Object.keys({...before,...after}).filter(k=>JSON.stringify(before[k])!==JSON.stringify(after[k]));
-    if(changed.length) return `Edited ${name}: ${changed.map(k=>k.replace(/([A-Z])/g,' $1')).join(', ')}`;
-    return `Edited ${name}`;
-  }
-  if(key==='plans') return 'Added or updated a Future Plan';
-  if(key==='albums') return 'Added, edited or removed an Album';
-  if(key==='letters') return 'Added or changed a Love Letter, Reaction or Reply';
-  if(key==='specialDates') return 'Added, edited or removed a Special Date';
-  if(key.startsWith('photos_')) return 'Added, edited or removed Gallery photos';
-  if(key==='couplePhotoData') return 'Changed the Couple photo';
-  if(key.endsWith('PhotoData')) return `Changed ${name}`;
-  return `Updated ${name}`;
+function itemTitle(key,obj){
+  if(!obj) return readableKey(key);
+  return obj.title||obj.name||obj.note||obj.body?.slice?.(0,70)||obj.date||readableKey(key);
 }
-function describeChangedKeys(keys, details=[]){
+function buildNotificationDetail(key,before,after,deleted=false){
+  const detail={key,before,after,deleted,itemId:null,action:'updated',label:readableKey(key),changedFields:[]};
+  if(deleted){detail.action='removed';detail.label=itemTitle(key,before);return detail;}
+  if(key==='plans'||key==='albums'||key==='letters'||key==='specialDates'||key.startsWith('photos_')){
+    const oldList=Array.isArray(before)?before:[], newList=Array.isArray(after)?after:[];
+    const oldMap=new Map(oldList.map(x=>[String(x.id),x])); const newMap=new Map(newList.map(x=>[String(x.id),x]));
+    const added=newList.find(x=>!oldMap.has(String(x.id)));
+    const removed=oldList.find(x=>!newMap.has(String(x.id)));
+    let changed=null;
+    for(const x of newList){const old=oldMap.get(String(x.id));if(old&&JSON.stringify(old)!==JSON.stringify(x)){changed=x;break}}
+    const chosen=added||removed||changed;
+    if(chosen){detail.itemId=chosen.id;detail.label=itemTitle(key,chosen);detail.action=added?'added':removed?'removed':'edited';detail.deleted=!!removed;}
+    if(changed){const old=oldMap.get(String(changed.id));detail.changedFields=Object.keys({...old,...changed}).filter(k=>JSON.stringify(old[k])!==JSON.stringify(changed[k]));detail.changedValues=detail.changedFields.map(k=>({field:k,before:old[k],after:changed[k]}));}
+    if(key.startsWith('photos_')) detail.albumId=key.slice(7);
+    return detail;
+  }
+  if(key==='kokoeProfile'||key==='thelProfile'){
+    const a=before||{},b=after||{};detail.changedFields=Object.keys({...a,...b}).filter(k=>JSON.stringify(a[k])!==JSON.stringify(b[k]));detail.action='edited';detail.label=readableKey(key);return detail;
+  }
+  detail.action='changed';detail.label=readableKey(key);return detail;
+}
+function describeChange(d){
+  const key=d.key, label=d.label||readableKey(key);
+  if(d.deleted||d.action==='removed') return `Removed ${readableKey(key)}: ${label}`;
+  if(d.action==='added') return `Added ${readableKey(key)}: ${label}`;
+  if(d.action==='edited'){
+    const fields=(d.changedValues||[]).map(v=>{const field=v.field.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase());const fmt=x=>{if(x===undefined||x===null||x==='')return '(empty)';if(typeof x==='object')return JSON.stringify(x).slice(0,110);return String(x).slice(0,110)};return `${field}: ${fmt(v.before)} → ${fmt(v.after)}`;});
+    return `Edited ${label}${fields.length?` — ${fields.join('; ')}`:''}`;
+  }
+  if(key==='mood') return `Changed the shared Vibe / Mood${d.before||d.after?`: ${String(d.before||'').slice(0,50)} → ${String(d.after||'').slice(0,50)}`:''}`;
+  if(key==='couplePhotoData'||key.endsWith('PhotoData')) return `Changed ${label}`;
+  return `Updated ${label}`;
+}
+function describeChangedKeys(keys,details=[]){
   const byKey=new Map(details.map(d=>[d.key,d]));
   return [...new Set(keys)].map(k=>describeChange(byKey.get(k)||{key:k})).join(' · ');
 }
@@ -2113,18 +2137,24 @@ function clearNotiHistory(){
 }
 
 function openNotification(id){
-  const item=notiHistory.find(x=>x.id===id);
-  if(!item) return;
-  const target=item.target||notificationTarget((item.keys||[])[0]||'');
+  const item=notiHistory.find(x=>x.id===id); if(!item)return;
+  const target=item.target||notificationTarget((item.keys||[])[0]||'',item.detail||{});
   if(target?.page) goPage(target.page);
-  if(target?.page==='home' && target?.tab==='future'){
-    const btn=document.querySelector('#page-home .tabs .tab:nth-child(2)');
-    if(btn) showHomeTab('future',btn);
+  if(target?.page==='home'&&target?.tab==='future'){
+    const btn=document.querySelector('#page-home .tabs .tab:nth-child(2)');if(btn)showHomeTab('future',btn);
+  }
+  if(target?.page==='gallery'){
+    if(target.albumId){
+      closeAlbum();openAlbum(target.albumId);
+    }
   }
   notiHistory=notiHistory.map(x=>x.id===id?{...x,unread:false}:x);
-  saveNotiHistory();
-  renderNotiHistory();
-  closeNotiBox();
+  saveNotiHistory();renderNotiHistory();closeNotiBox();
+  requestAnimationFrame(()=>{
+    if(!target?.itemId)return;
+    const el=[...document.querySelectorAll('[data-noti-id]')].find(x=>x.dataset.notiId===String(target.itemId));
+    if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.remove('noti-highlight');void el.offsetWidth;el.classList.add('noti-highlight');setTimeout(()=>el.classList.remove('noti-highlight'),6500);}
+  });
 }
 
 function dismissRemoteAlert(){
@@ -2133,20 +2163,12 @@ function dismissRemoteAlert(){
 }
 
 function notifyRemoteChange(keys, details=[]){
-  const summary = describeChangedKeys(keys, details);
-  const timeStr = new Date().toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
-  const firstKey=keys[0]||'';
-  notiHistory.unshift({
-    id: crypto.randomUUID(),
-    text: summary,
-    time: timeStr,
-    keys:[...keys],
-    target:notificationTarget(firstKey),
-    unread: !document.getElementById('notiBox')?.classList.contains('show')
-  });
-  saveNotiHistory();
-  renderNotiHistory();
-  // In-page banners and notification sounds are intentionally disabled.
+  const detail=details.find(d=>d.itemId)||details[0]||{key:keys[0]||''};
+  const summary=details.length?details.map(describeChange).join(' · '):describeChangedKeys(keys,details);
+  const timeStr=new Date().toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  notiHistory.unshift({id:crypto.randomUUID(),text:summary,time:timeStr,keys:[...keys],detail,target:notificationTarget(detail.key||keys[0]||'',detail),unread:!document.getElementById('notiBox')?.classList.contains('show')});
+  saveNotiHistory();renderNotiHistory();
+  // Pop-up banners and notification sounds remain disabled.
 }
 
 Object.assign(window, {
