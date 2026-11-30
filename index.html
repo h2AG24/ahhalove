@@ -562,6 +562,105 @@ h2{font-size:32px}h3{font-size:25px}
 .sp-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:var(--card-soft);border:1px solid var(--line)}
 .sp-days{font-family:'Cormorant Garamond',serif;font-weight:700;font-size:24px;color:var(--accent-ink);white-space:nowrap}
 
+
+/* Remote Edit Notification Banner & Activity Drawer */
+.remote-alert{
+  position:fixed;top:76px;right:20px;z-index:85;
+  width:min(360px, calc(100vw - 32px));
+  padding:14px 16px;border-radius:18px;
+  background:var(--card);border:1.5px solid var(--accent);
+  box-shadow:0 16px 40px rgba(216, 75, 131, 0.22);
+  display:none;gap:12px;align-items:flex-start;
+  animation:fadeSlide .25s ease;
+}
+.remote-alert.show{display:flex}
+.remote-alert-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--accent);margin-top:5px;flex-shrink:0;
+  box-shadow:0 0 0 4px var(--accent-soft);
+}
+.remote-alert-body{flex:1;min-width:0}
+.remote-alert-title{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px}
+.remote-alert-desc{font-size:12px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.remote-alert-time{font-size:10.5px;color:var(--accent-ink);font-weight:600;margin-top:4px}
+@media(max-width:820px){
+  .remote-alert{top:64px;right:12px;left:12px;width:auto}
+}
+
+
+/* Facebook-style Reactions & Reply/Comment Thread on Letters */
+.react-bar{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  margin:10px 0 12px;
+}
+.react-pill{
+  border:1.5px solid var(--line);
+  background:var(--card);
+  color:var(--ink);
+  border-radius:999px;
+  padding:5px 11px;
+  font-size:13px;
+  font-weight:600;
+  display:inline-flex;align-items:center;gap:5px;
+  box-shadow:var(--shadow-sm);
+}
+.react-pill:hover{border-color:var(--accent);transform:translateY(-1px)}
+.react-pill.active{
+  background:var(--accent-soft);
+  border-color:var(--accent);
+  color:var(--accent-ink);
+}
+.react-pill span.cnt{font-size:11.5px;font-weight:700}
+
+.cmt-box{
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px dashed var(--line);
+}
+.cmt-list{
+  display:grid;gap:8px;margin-bottom:10px;
+}
+.cmt-item{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:10px 13px;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+}
+.cmt-who{
+  font-size:11px;font-weight:700;color:var(--accent-ink);
+  letter-spacing:.04em;margin-bottom:2px;
+}
+.cmt-text{
+  font-size:13.5px;line-height:1.45;color:var(--ink);
+  white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.cmt-time{font-size:10.5px;color:var(--muted);margin-top:3px}
+.cmt-form{
+  display:flex;gap:7px;align-items:center;flex-wrap:wrap;
+}
+.cmt-who-sel{
+  border:1.5px solid var(--line);
+  border-radius:11px;
+  padding:8px 10px;
+  background:var(--card);
+  color:var(--ink);
+  font-size:12.5px;
+  font-weight:600;
+  outline:none;
+}
+.cmt-input{
+  flex:1;min-width:160px;
+  border:1.5px solid var(--line);
+  border-radius:11px;
+  padding:8px 12px;
+  background:var(--card);
+  color:var(--ink);
+  font-size:13px;
+  outline:none;
+}
+.cmt-input:focus,.cmt-who-sel:focus{border-color:var(--accent)}
+
 </style>
 <meta name="theme-color" content="#d63f7b">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -617,6 +716,7 @@ h2{font-size:32px}h3{font-size:25px}
       </div>
       <div class="sidebar-right">
         <div class="sync-badge st-sync" id="syncStatus">Connecting…</div>
+        <button class="soft sm icon-btn" id="notiPermBtn" onclick="requestNotiPermission()" title="Enable alerts / sound" aria-label="Notifications"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
         <button class="soft sm icon-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle Light / Dark theme" aria-label="Toggle Theme"></button>
         <button class="soft sm" onclick="lockAgain()">
           <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -631,6 +731,7 @@ h2{font-size:32px}h3{font-size:25px}
     <div class="mobile-brand">Thel <span class="amp">&amp;</span> Kokoe</div>
     <div class="mobile-right">
       <div class="sync-badge st-sync" id="syncStatusMobile">Connecting…</div>
+      <button class="soft sm icon-btn" id="notiPermBtnMobile" onclick="requestNotiPermission()" title="Enable alerts / sound" aria-label="Notifications"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
       <button class="soft sm icon-btn" id="themeBtnMobile" onclick="toggleTheme()" aria-label="Toggle Theme"></button>
       <button class="soft sm icon-btn" onclick="lockAgain()" title="Lock" aria-label="Lock">
         <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -982,6 +1083,15 @@ h2{font-size:32px}h3{font-size:25px}
 <div class="modal" id="confirmModal"><div class="modal-card" style="max-width:400px;text-align:center"><h2 id="confirmTitle" style="margin-bottom:8px">Are you sure?</h2><p class="sub" id="confirmText" style="margin-bottom:20px"></p><div style="display:flex;gap:10px;justify-content:center"><button class="soft" style="flex:1" onclick="resolveConfirm(false)">Cancel</button><button class="danger" style="flex:1" id="confirmOkBtn" onclick="resolveConfirm(true)">Delete</button></div></div></div>
 
 <button class="love-fab" id="loveFab" aria-label="Send love" onclick="sendLove()"><svg class="ico ico-fill" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54z"/></svg></button>
+<div class="remote-alert" id="remoteAlert" role="status" aria-live="polite">
+  <div class="remote-alert-dot"></div>
+  <div class="remote-alert-body">
+    <div class="remote-alert-title" id="remoteAlertTitle">New update from your partner</div>
+    <div class="remote-alert-desc" id="remoteAlertDesc">Something was updated on the other device.</div>
+    <div class="remote-alert-time" id="remoteAlertTime">Just now</div>
+  </div>
+  <button class="close" style="width:28px;height:28px" onclick="dismissRemoteAlert()" aria-label="Dismiss">×</button>
+</div>
 <div class="toast" id="toast"></div>
 
 <script type="module">
@@ -1125,9 +1235,11 @@ function startRealtimeSync() {
     }
   });
 
+  let isInitialSync = true;
   onValue(ref(rtdb, ROOT_PATH), async (snap) => {
     const remote = snap.val();
     cloudReady = true;
+    const changedKeys = [];
     if (remote && typeof remote === 'object') {
       let changed = false;
       for (const [k, v] of Object.entries(remote)) {
@@ -1135,6 +1247,7 @@ function startRealtimeSync() {
           records[k] = v;
           if (db) await put(k, v);
           changed = true;
+          changedKeys.push(k);
         }
       }
       for (const k of Object.keys(records)) {
@@ -1142,6 +1255,7 @@ function startRealtimeSync() {
           delete records[k];
           if (db) await del(k);
           changed = true;
+          changedKeys.push(k);
         }
       }
       for (const [k, v] of Object.entries(defaults)) {
@@ -1150,7 +1264,11 @@ function startRealtimeSync() {
       if (changed) {
         renderAll();
         if (currentAlbum) renderPhotos();
+        if (changedKeys.length && !isInitialSync) {
+          notifyRemoteChange(changedKeys);
+        }
       }
+      isInitialSync = false;
     } else {
       for (const [k, v] of Object.entries(records)) {
         if (v !== undefined) {
@@ -1549,6 +1667,15 @@ document.getElementById('photoForm').onsubmit=async e=>{
 async function downloadPhoto(id){const pics=records['photos_'+currentAlbum]||[],p=pics.find(x=>x.id===id);if(!p)return;const a=document.createElement('a');a.href=p.image;const mime=(p.image.match(/^data:([^;]+)/)||[])[1]||'image/jpeg';const ext=mime.includes('png')?'png':mime.includes('webp')?'webp':mime.includes('gif')?'gif':'jpg';a.download='thel-kokoe-memory-'+id+'.'+ext;document.body.appendChild(a);a.click();a.remove()}
 async function deletePhoto(id){const ok=await askConfirm('Delete photo?','Remove this memory from the album?');if(!ok)return;const k='photos_'+currentAlbum;records[k]=(records[k]||[]).filter(x=>x.id!==id);await save(k,records[k]);renderPhotos();renderAlbums();showToast('Photo deleted')}
 
+const FB_REACTIONS = [
+  {key:'love', emoji:'❤️', label:'Love'},
+  {key:'care', emoji:'🥰', label:'Care'},
+  {key:'haha', emoji:'😂', label:'Haha'},
+  {key:'wow',  emoji:'😮', label:'Wow'},
+  {key:'sad',  emoji:'😢', label:'Sad'},
+  {key:'hug',  emoji:'🤗', label:'Hug'}
+];
+
 document.getElementById('letterForm').onsubmit=async e=>{
   e.preventDefault();
   records.letters=records.letters||[];
@@ -1560,11 +1687,60 @@ document.getElementById('letterForm').onsubmit=async e=>{
     secret:!!document.getElementById('letterSecret')?.checked,
     pinned:false,
     read:false,
+    reactions:{},
+    replies:[],
     created:new Date().toISOString()
   });
   await save('letters',records.letters);
   renderLetters();e.target.reset();closeModal('letterModal');showToast('Letter left');
 };
+
+async function reactToLetter(id, rKey){
+  records.letters=(records.letters||[]).map(l=>{
+    if(l.id!==id) return l;
+    const rx = {...(l.reactions||{})};
+    rx[rKey] = (rx[rKey]||0) + 1;
+    return {...l, reactions: rx};
+  });
+  await save('letters', records.letters);
+  renderLetters();
+}
+
+async function addLetterReply(e, id){
+  e.preventDefault();
+  const form = e.target;
+  const who = form.querySelector('.cmt-who-sel')?.value || 'Kokoe';
+  const input = form.querySelector('.cmt-input');
+  const text = (input?.value || '').trim();
+  if(!text) return;
+  records.letters=(records.letters||[]).map(l=>{
+    if(l.id!==id) return l;
+    const reps = [...(l.replies||[])];
+    reps.push({
+      id: crypto.randomUUID(),
+      from: who,
+      text: text,
+      created: new Date().toISOString()
+    });
+    return {...l, replies: reps};
+  });
+  await save('letters', records.letters);
+  renderLetters();
+  showToast('Reply sent');
+}
+
+async function deleteLetterReply(letterId, replyId){
+  const ok = await askConfirm('Delete reply?','Remove this comment from the letter?');
+  if(!ok) return;
+  records.letters=(records.letters||[]).map(l=>{
+    if(l.id!==letterId) return l;
+    return {...l, replies: (l.replies||[]).filter(r=>r.id!==replyId)};
+  });
+  await save('letters', records.letters);
+  renderLetters();
+  showToast('Reply deleted');
+}
+
 function revealSecretLetter(id){
   records.revealedLetters=records.revealedLetters||{};
   records.revealedLetters[id]=true;
@@ -1595,6 +1771,37 @@ function renderLetters(){
     const bodyHtml=isHidden
       ? `<div class="secret-veil" onclick="revealSecretLetter('${l.id}')"><b>Secret Letter</b><span>Tap to reveal letter</span></div>`
       : `<div class="letter-body">${escapeHTML(l.body)}</div>`;
+    const rx = l.reactions || {};
+    const reactHtml = `<div class="react-bar" aria-label="Reactions">
+      ${FB_REACTIONS.map(r=>{
+        const cnt = rx[r.key] || 0;
+        return `<button type="button" class="react-pill ${cnt>0?'active':''}" onclick="reactToLetter('${l.id}','${r.key}')" title="${r.label}">
+          <span>${r.emoji}</span>${cnt>0?`<span class="cnt">${cnt}</span>`:''}
+        </button>`;
+      }).join('')}
+    </div>`;
+    const reps = l.replies || [];
+    const defaultWho = l.to === 'Thel' ? 'Thel' : 'Kokoe';
+    const repliesHtml = `<div class="cmt-box">
+      ${reps.length ? `<div class="cmt-list">${reps.map(rp=>`
+        <div class="cmt-item">
+          <div>
+            <div class="cmt-who">${escapeHTML(rp.from)}</div>
+            <div class="cmt-text">${escapeHTML(rp.text)}</div>
+            <div class="cmt-time">${new Date(rp.created).toLocaleString()}</div>
+          </div>
+          <button type="button" class="danger sm" style="padding:4px 8px;font-size:11px" onclick="deleteLetterReply('${l.id}','${rp.id}')">×</button>
+        </div>
+      `).join('')}</div>` : ''}
+      <form class="cmt-form" onsubmit="addLetterReply(event,'${l.id}')">
+        <select class="cmt-who-sel" aria-label="Reply as">
+          <option value="Kokoe" ${defaultWho==='Kokoe'?'selected':''}>Kokoe</option>
+          <option value="Thel" ${defaultWho==='Thel'?'selected':''}>Thel</option>
+        </select>
+        <input class="cmt-input" type="text" required placeholder="Write a reply or comment...">
+        <button type="submit" class="primary sm">Reply</button>
+      </form>
+    </div>`;
     return `<article class="letter ${l.pinned?'pinned':''}">
       <div class="letter-head">
         <div class="badges-row">
@@ -1606,11 +1813,13 @@ function renderLetters(){
         <div class="letter-date">${new Date(l.created).toLocaleString()}</div>
       </div>
       ${bodyHtml}
+      ${reactHtml}
       <div style="display:flex;gap:6px;flex-wrap:wrap">
         <button class="soft sm" onclick="togglePinLetter('${l.id}')">${l.pinned?'Unpin':'Pin'}</button>
         <button class="soft sm" onclick="toggleReadLetter('${l.id}')">${l.read?'Mark Unread':'Mark Read'}</button>
         <button class="danger sm" onclick="deleteLetter('${l.id}')">Delete letter</button>
       </div>
+      ${repliesHtml}
     </article>`;
   }).join('');
 }
@@ -1723,6 +1932,87 @@ async function importBackup(e){
   }
 }
 
+
+let remoteAlertTimer = null;
+function playSoftChime(){
+  try{
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(660, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.14);
+    gain.gain.setValueAtTime(0.06, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.28);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.29);
+  }catch(e){}
+}
+
+function describeChangedKeys(keys){
+  const labels = keys.map(k=>{
+    if(k==='mood') return 'Vibe / Mood';
+    if(k==='kokoeProfile') return "Kokoe's profile";
+    if(k==='thelProfile') return "Thel's profile";
+    if(k==='plans') return 'Future plans';
+    if(k==='albums') return 'Albums';
+    if(k==='letters') return 'Love letters';
+    if(k==='specialDates') return 'Special dates';
+    if(k.startsWith('photos_')) return 'Gallery photos';
+    if(k==='couplePhotoData') return 'Couple photo';
+    if(k.endsWith('PhotoData')) return 'Profile photo';
+    return k;
+  });
+  return [...new Set(labels)].join(', ');
+}
+
+function dismissRemoteAlert(){
+  const el=document.getElementById('remoteAlert');
+  if(el) el.classList.remove('show');
+}
+
+function notifyRemoteChange(keys){
+  const summary = describeChangedKeys(keys);
+  const titleEl = document.getElementById('remoteAlertTitle');
+  const descEl = document.getElementById('remoteAlertDesc');
+  const timeEl = document.getElementById('remoteAlertTime');
+  const box = document.getElementById('remoteAlert');
+  if(titleEl) titleEl.textContent = 'Updated on other device';
+  if(descEl) descEl.textContent = summary + ' synced just now.';
+  if(timeEl) timeEl.textContent = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+  if(box){
+    box.classList.add('show');
+    clearTimeout(remoteAlertTimer);
+    remoteAlertTimer = setTimeout(()=>box.classList.remove('show'), 5000);
+  }
+  playSoftChime();
+  try{
+    if('Notification' in window && Notification.permission === 'granted'){
+      new Notification('Thel & Kokoe', {
+        body: 'Updated on other device: ' + summary,
+        silent: false
+      });
+    }
+  }catch(e){}
+}
+
+async function requestNotiPermission(){
+  if(!('Notification' in window)){
+    showToast('In-app alerts & sound active');
+    return;
+  }
+  if(Notification.permission === 'granted'){
+    showToast('Notifications already enabled');
+    return;
+  }
+  const res = await Notification.requestPermission();
+  showToast(res === 'granted' ? 'Device notifications enabled' : 'In-app alerts & sound active');
+}
+
 Object.assign(window, {
   unlock, lockAgain, goPage, showHomeTab, openModal, closeModal,
   chooseImage, saveSingleImage, clearSingleImage, toggleTheme,
@@ -1730,7 +2020,7 @@ Object.assign(window, {
   deleteAlbum, openAlbum, closeAlbum, openEditPhoto, updatePhotoLivePreview,
   updateEditLivePreview, openLightbox, closeLightbox, stepLightbox,
   downloadCurrentLightbox, downloadPhoto, deletePhoto, deleteLetter,
-  resolveConfirm, setPlanFilter, setLetterFilter, setPhotoFilter, toggleFavoritePhoto, revealSecretLetter, togglePinLetter, toggleReadLetter, deleteSpecialDate, openEditAlbum, exportBackup, importBackup
+  resolveConfirm, setPlanFilter, setLetterFilter, setPhotoFilter, toggleFavoritePhoto, revealSecretLetter, togglePinLetter, toggleReadLetter, deleteSpecialDate, openEditAlbum, exportBackup, importBackup, dismissRemoteAlert, requestNotiPermission, reactToLetter, addLetterReply, deleteLetterReply
 });
 
 
