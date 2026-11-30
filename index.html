@@ -1282,14 +1282,17 @@ function startRealtimeSync() {
     const remote = snap.val();
     cloudReady = true;
     const changedKeys = [];
+    const changedDetails = [];
     if (remote && typeof remote === 'object') {
       let changed = false;
       for (const [k, v] of Object.entries(remote)) {
         if (JSON.stringify(records[k]) !== JSON.stringify(v)) {
+          const previousValue = records[k];
           records[k] = v;
           if (db) await put(k, v);
           changed = true;
           changedKeys.push(k);
+          changedDetails.push({ key:k, before:previousValue, after:v });
         }
       }
       for (const k of Object.keys(records)) {
@@ -1298,6 +1301,7 @@ function startRealtimeSync() {
           if (db) await del(k);
           changed = true;
           changedKeys.push(k);
+          changedDetails.push({ key:k, before:undefined, after:undefined, deleted:true });
         }
       }
       for (const [k, v] of Object.entries(defaults)) {
@@ -1307,7 +1311,7 @@ function startRealtimeSync() {
         renderAll();
         if (currentAlbum) renderPhotos();
         if (changedKeys.length && !isInitialSync) {
-          notifyRemoteChange(changedKeys);
+          notifyRemoteChange(changedKeys, changedDetails);
         }
       }
       isInitialSync = false;
@@ -2005,21 +2009,50 @@ function saveNotiHistory(){
   try { localStorage.setItem(NOTI_LOG_KEY, JSON.stringify(notiHistory.slice(0, 40))); } catch(e) {}
 }
 
-function describeChangedKeys(keys){
-  const labels = keys.map(k=>{
-    if(k==='mood') return 'Updated Vibe / Mood';
-    if(k==='kokoeProfile') return "Edited Kokoe's profile";
-    if(k==='thelProfile') return "Edited Thel's profile";
-    if(k==='plans') return 'Updated Future plans';
-    if(k==='albums') return 'Updated Albums';
-    if(k==='letters') return 'Updated Love letters (new letter, reaction, or reply)';
-    if(k==='specialDates') return 'Updated Special dates';
-    if(k.startsWith('photos_')) return 'Updated Gallery photos';
-    if(k==='couplePhotoData') return 'Changed Couple photo';
-    if(k.endsWith('PhotoData')) return 'Changed Profile photo';
-    return 'Updated ' + k;
-  });
-  return [...new Set(labels)].join(' · ');
+function notificationTarget(key){
+  if(key==='albums' || key.startsWith('photos_')) return {page:'gallery', label:'Open Gallery'};
+  if(key==='letters') return {page:'paradise', label:'Open Paradise'};
+  if(key==='plans') return {page:'home', tab:'future', label:'Open Future Plans'};
+  if(key==='specialDates') return {page:'days', label:'Open Our Days'};
+  return {page:'home', label:'Open Home'};
+}
+function readableKey(key){
+  if(key==='mood') return 'Vibe / Mood';
+  if(key==='kokoeProfile') return "Kokoe’s profile";
+  if(key==='thelProfile') return "Thel’s profile";
+  if(key==='plans') return 'Future plans';
+  if(key==='albums') return 'Albums';
+  if(key==='letters') return 'Love letters (letter, reaction or reply)';
+  if(key==='specialDates') return 'Special dates';
+  if(key.startsWith('photos_')) return 'Gallery photos';
+  if(key==='couplePhotoData') return 'Couple photo';
+  if(key==='kokoePhotoData') return "Kokoe’s profile photo";
+  if(key==='thelPhotoData') return "Thel’s profile photo";
+  if(key.endsWith('PhotoData')) return 'Profile photo';
+  return key;
+}
+function describeChange(detail){
+  const key=detail.key, name=readableKey(key);
+  if(detail.deleted) return `Removed ${name}`;
+  if(key==='mood') return 'Changed the shared Vibe / Mood';
+  if(key==='kokoeProfile' || key==='thelProfile'){
+    const before=detail.before||{}, after=detail.after||{};
+    const changed=Object.keys({...before,...after}).filter(k=>JSON.stringify(before[k])!==JSON.stringify(after[k]));
+    if(changed.length) return `Edited ${name}: ${changed.map(k=>k.replace(/([A-Z])/g,' $1')).join(', ')}`;
+    return `Edited ${name}`;
+  }
+  if(key==='plans') return 'Added or updated a Future Plan';
+  if(key==='albums') return 'Added, edited or removed an Album';
+  if(key==='letters') return 'Added or changed a Love Letter, Reaction or Reply';
+  if(key==='specialDates') return 'Added, edited or removed a Special Date';
+  if(key.startsWith('photos_')) return 'Added, edited or removed Gallery photos';
+  if(key==='couplePhotoData') return 'Changed the Couple photo';
+  if(key.endsWith('PhotoData')) return `Changed ${name}`;
+  return `Updated ${name}`;
+}
+function describeChangedKeys(keys, details=[]){
+  const byKey=new Map(details.map(d=>[d.key,d]));
+  return [...new Set(keys)].map(k=>describeChange(byKey.get(k)||{key:k})).join(' · ');
 }
 
 function renderNotiHistory(){
@@ -2041,10 +2074,10 @@ function renderNotiHistory(){
     return;
   }
   listEl.innerHTML = notiHistory.map(item => `
-    <div class="noti-item ${item.unread ? 'unread' : ''}">
+    <button type="button" class="noti-item ${item.unread ? 'unread' : ''}" onclick="openNotification('${escapeHTML(item.id)}')" style="width:100%;text-align:left;color:inherit;cursor:pointer">
       <div class="noti-item-msg">${escapeHTML(item.text)}</div>
-      <div class="noti-item-time">${escapeHTML(item.time)}</div>
-    </div>
+      <div class="noti-item-time">${escapeHTML(item.time)} · Tap to open related section</div>
+    </button>
   `).join('');
 }
 
@@ -2079,35 +2112,41 @@ function clearNotiHistory(){
   renderNotiHistory();
 }
 
+function openNotification(id){
+  const item=notiHistory.find(x=>x.id===id);
+  if(!item) return;
+  const target=item.target||notificationTarget((item.keys||[])[0]||'');
+  if(target?.page) goPage(target.page);
+  if(target?.page==='home' && target?.tab==='future'){
+    const btn=document.querySelector('#page-home .tabs .tab:nth-child(2)');
+    if(btn) showHomeTab('future',btn);
+  }
+  notiHistory=notiHistory.map(x=>x.id===id?{...x,unread:false}:x);
+  saveNotiHistory();
+  renderNotiHistory();
+  closeNotiBox();
+}
+
 function dismissRemoteAlert(){
   const el=document.getElementById('remoteAlert');
   if(el) el.classList.remove('show');
 }
 
-function notifyRemoteChange(keys){
-  const summary = describeChangedKeys(keys);
-  const timeStr = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+function notifyRemoteChange(keys, details=[]){
+  const summary = describeChangedKeys(keys, details);
+  const timeStr = new Date().toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+  const firstKey=keys[0]||'';
   notiHistory.unshift({
     id: crypto.randomUUID(),
     text: summary,
     time: timeStr,
+    keys:[...keys],
+    target:notificationTarget(firstKey),
     unread: !document.getElementById('notiBox')?.classList.contains('show')
   });
   saveNotiHistory();
   renderNotiHistory();
-
-  const titleEl = document.getElementById('remoteAlertTitle');
-  const descEl = document.getElementById('remoteAlertDesc');
-  const timeEl = document.getElementById('remoteAlertTime');
-  const box = document.getElementById('remoteAlert');
-  if(titleEl) titleEl.textContent = 'Other device activity';
-  if(descEl) descEl.textContent = summary;
-  if(timeEl) timeEl.textContent = timeStr;
-  if(box && !document.getElementById('notiBox')?.classList.contains('show')){
-    box.classList.add('show');
-    clearTimeout(remoteAlertTimer);
-    remoteAlertTimer = setTimeout(()=>box.classList.remove('show'), 4500);
-  }
+  // In-page banners and notification sounds are intentionally disabled.
 }
 
 Object.assign(window, {
@@ -2117,7 +2156,7 @@ Object.assign(window, {
   deleteAlbum, openAlbum, closeAlbum, openEditPhoto, updatePhotoLivePreview,
   updateEditLivePreview, openLightbox, closeLightbox, stepLightbox,
   downloadCurrentLightbox, downloadPhoto, deletePhoto, deleteLetter,
-  resolveConfirm, setPlanFilter, setLetterFilter, setPhotoFilter, toggleFavoritePhoto, revealSecretLetter, togglePinLetter, toggleReadLetter, deleteSpecialDate, openEditAlbum, exportBackup, importBackup, dismissRemoteAlert, toggleNotiBox, closeNotiBox, openNotiBoxFromAlert, clearNotiHistory, reactToLetter, addLetterReply, deleteLetterReply
+  resolveConfirm, setPlanFilter, setLetterFilter, setPhotoFilter, toggleFavoritePhoto, revealSecretLetter, togglePinLetter, toggleReadLetter, deleteSpecialDate, openEditAlbum, exportBackup, importBackup, dismissRemoteAlert, toggleNotiBox, closeNotiBox, openNotiBoxFromAlert, clearNotiHistory, openNotification, reactToLetter, addLetterReply, deleteLetterReply
 });
 
 
