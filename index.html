@@ -2,691 +2,340 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Thel & Kokoe — Our Little World</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Myanmar:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf7f6;--card:#fff;--ink:#51444d;--muted:#95838d;--line:#eadfe4;--soft:#f4eaf0;--rose:#bd7896;--field:#f8f4f2;--on:#fff;--dg:#b75d68;--shadow:0 14px 40px #74607114;--ok:#6fae8a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d171b;--card:#2a2227;--ink:#f1e6ec;--muted:#b09ba6;--line:#413539;--soft:#3a2c34;--rose:#e39bb8;--field:#332a30;--on:#2a1420;--dg:#f08c9a;--shadow:0 14px 40px #0006;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#1d171b;--card:#2a2227;--ink:#f1e6ec;--muted:#b09ba6;--line:#413539;--soft:#3a2c34;--rose:#e39bb8;--field:#332a30;--on:#2a1420;--dg:#f08c9a;--shadow:0 14px 40px #0006;color-scheme:dark}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Manrope','Noto Sans Myanmar',sans-serif;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
-button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
-.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.hearts i{position:absolute;bottom:-40px;color:var(--rose);opacity:0;font-style:normal;animation:fl linear infinite}
-@keyframes fl{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.22}100%{transform:translateY(-110vh) rotate(25deg);opacity:0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.script{font-family:'Allura','Noto Sans Myanmar',cursive;color:var(--rose);line-height:1.1}
-.lock{position:fixed;inset:0;z-index:50;background:linear-gradient(145deg,#fbe9ee,#f1e4f0 55%,#e6efec);display:grid;place-items:center;padding:20px}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .lock{background:linear-gradient(145deg,#2b1c25,#241b2a 55%,#1b2523)}}
-.lock-card{width:min(400px,100%);text-align:center;background:var(--card);border-radius:30px;padding:36px 26px;box-shadow:var(--shadow);position:relative}
-.lock-card .beat{font-size:44px;color:var(--rose);animation:bt 1.6s ease-in-out infinite}@keyframes bt{50%{transform:scale(1.15)}}
-.lock .script{font-size:50px}.lock p{color:var(--muted);font-size:13px;min-height:18px}
-.lock input{width:100%;padding:14px;border:1px solid var(--line);background:var(--field);border-radius:14px;text-align:center;letter-spacing:10px;font-size:20px;margin:10px 0;outline:none}.lock input:focus{border-color:var(--rose)}
-.shake{animation:sk .35s}@keyframes sk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.primary,.soft,.danger{border:0;border-radius:13px;padding:11px 17px;font-weight:600;transition:transform .15s,opacity .15s}.primary:active,.soft:active,.danger:active{transform:scale(.96)}
-.primary{background:var(--rose);color:var(--on)}.soft{background:var(--soft);color:var(--rose)}.danger{background:var(--soft);color:var(--dg)}.sm{padding:7px 11px;font-size:12px}
-.app{display:none;min-height:100vh;position:relative;z-index:1}
-.sidebar{position:fixed;inset:0 auto 0 0;width:240px;padding:calc(30px + env(safe-area-inset-top,0px)) 18px 24px;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:5}
-.brand{font:40px 'Allura';color:var(--rose);text-align:center}.brand-sub{text-align:center;font-size:10px;letter-spacing:3px;color:var(--muted);margin:2px 0 30px}
-.nav-btn{border:0;background:transparent;color:var(--muted);text-align:left;padding:13px 14px;border-radius:13px;margin:3px 0;font-size:14px;font-weight:500;display:flex;gap:10px;align-items:center}.nav-btn.active,.nav-btn:hover{background:var(--soft);color:var(--rose)}
-.side-bottom{margin-top:auto;text-align:center;font-size:11px;color:var(--muted);line-height:2}
-main{margin-left:240px;padding:34px clamp(16px,4vw,56px) 60px;max-width:1400px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;min-height:30px}.mobile-title{display:none;font:28px 'Allura';color:var(--rose)}
-.sync{margin-left:auto;font-size:11px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--soft);color:var(--muted);display:flex;gap:7px;align-items:center}.sync::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}.sync.sync-s::before{background:#e0b25c;animation:bt 1s infinite}.sync.sync-o::before{background:#c98a93}
-.page{display:none;animation:in .35s}.page.active{display:block}@keyframes in{from{opacity:0;transform:translateY(8px)}}
-.eyebrow{font-size:10px;letter-spacing:3px;color:var(--rose);font-weight:700;text-transform:uppercase}
-h1,h2,h3,p{margin-top:0}h1{font:500 clamp(38px,6vw,58px)/1.05 'Cormorant Garamond';margin:8px 0 10px}h2{font:500 30px 'Cormorant Garamond';margin-bottom:6px}h3{font:500 24px 'Cormorant Garamond';margin:0}
-.sub{color:var(--muted);font-size:14px;line-height:1.7}.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin:18px 0}
-.hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(120deg,#f6dfe6,#f8efe6 58%,#e5efe9);display:flex;align-items:center;padding:34px;gap:28px;margin-top:10px;color:#51444d}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero{background:linear-gradient(120deg,#3b2631,#33292a 58%,#243029);color:#f1e6ec}}
-.hero-copy{flex:1}.hero .script{font-size:52px}.hero .sub{color:inherit;opacity:.75}
-.hero-photo{width:min(40%,380px);height:260px;border-radius:20px;object-fit:cover;box-shadow:0 12px 30px #8d52652e;flex-shrink:0}
-.ph{display:grid;place-items:center;background:var(--soft);color:var(--rose);font-size:30px}
-.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 12px}
-.tabs{display:flex;gap:8px;margin:14px 0}.tab{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:9px 16px;border-radius:99px;font-size:13px;font-weight:600}.tab.active{background:var(--soft);color:var(--rose);border-color:var(--rose)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid .panel{margin:0}
-.profile{display:grid;grid-template-columns:120px 1fr;gap:16px}.avatar{width:120px;height:148px;object-fit:cover;border-radius:17px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.field{background:var(--field);padding:11px;border-radius:12px;min-height:56px}.field small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}.field span{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.field .dim{opacity:.5}
-.list{display:grid;gap:11px}.item{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--field)}.item.done{opacity:.55}.item.done strong{text-decoration:line-through}.meta{font-size:12px;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}.acts{display:flex;gap:6px;flex-shrink:0}
-.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}.cb{text-align:center;padding:20px 8px;border-radius:17px;background:var(--soft)}.cb strong{display:block;font:500 40px 'Cormorant Garamond';color:var(--rose)}.cb span{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
-.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}.acard{border:1px solid var(--line);border-radius:18px;padding:11px;background:var(--card);text-align:left;box-shadow:var(--shadow);transition:transform .2s}.acard:hover{transform:translateY(-3px)}.acover{height:150px;width:100%;object-fit:cover;border-radius:12px;display:grid}.acard strong{display:block;margin:10px 2px 3px}.acard small{color:var(--muted);margin-left:2px}
-.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px;padding:6px 2px}
-.pol{background:var(--card);padding:9px 9px 13px;border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);transform:rotate(var(--t,0deg));transition:transform .2s}.pol:hover{transform:none}.pol img,.pol .pend{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:3px;background:var(--soft);cursor:zoom-in}
-.pend{display:grid;place-items:center;background:linear-gradient(90deg,var(--soft),var(--field),var(--soft));background-size:200% 100%;animation:sh 1.2s linear infinite;color:var(--rose);font-size:12px;cursor:default!important}@keyframes sh{to{background-position:-200% 0}}
-.note{padding:10px 4px 0;min-height:40px;font-size:18px;line-height:1.35;overflow-wrap:anywhere;white-space:pre-wrap}.pa{display:flex;gap:6px;margin-top:8px}
-.letter{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--field)}.letter .to{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--rose);font-weight:700}.letter .body{font:23px/1.5 'Allura','Noto Sans Myanmar',cursive;white-space:pre-wrap;margin:10px 0;overflow-wrap:anywhere}.letter .dt{font-size:11px;color:var(--muted)}
-.modal{display:none;position:fixed;inset:0;background:#2a1a2480;z-index:70;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}
-.mc{width:min(540px,100%);max-height:88vh;overflow:auto;background:var(--card);border-radius:24px;padding:24px;box-shadow:0 20px 60px #0004;animation:in .25s}.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.mh h2{margin:0}
-.close{border:0;background:var(--soft);color:var(--rose);border-radius:50%;width:34px;height:34px;font-size:18px}
-.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fr{display:flex;flex-direction:column;gap:6px;margin:10px 0}.fr label{font-size:11px;letter-spacing:1px;color:var(--muted);text-transform:uppercase;font-weight:600}.fr input,.fr textarea,.fr select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--field);outline:none;font-size:16px}.fr input:focus,.fr textarea:focus,.fr select:focus{border-color:var(--rose)}.fr textarea{min-height:90px;resize:vertical}
-.empty{text-align:center;padding:34px 16px;color:var(--muted);border:1px dashed var(--line);border-radius:16px;font-size:13px;grid-column:1/-1}
-.lb{display:none;position:fixed;inset:0;background:#000d;z-index:80;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}.lb.show{display:flex}.lb img{max-width:100%;max-height:70vh;border-radius:8px;object-fit:contain}.lb .cap{color:#fff;font-size:20px;text-align:center;max-width:600px;overflow-wrap:anywhere}.lb .row{display:flex;gap:8px}
-.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:90;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(min-width:761px){.toast{bottom:28px}}
-@media(max-width:760px){.sidebar{width:100%;height:calc(66px + env(safe-area-inset-bottom,0px));inset:auto 0 0;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));flex-direction:row;border-right:0;border-top:1px solid var(--line)}.brand,.brand-sub,.side-bottom{display:none}.nav-btn{flex:1;flex-direction:column;gap:2px;font-size:11px;text-align:center;padding:8px 4px;margin:0;justify-content:center}.nav-btn b{font-size:18px;font-weight:400}
-main{margin:0;padding:14px 16px calc(96px + env(safe-area-inset-bottom,0px))}.mobile-title{display:block}.hero{flex-direction:column-reverse;align-items:stretch;padding:22px}.hero-photo{width:100%;height:210px}.grid{grid-template-columns:1fr}.profile{grid-template-columns:92px 1fr}.avatar{width:92px;height:116px}.counter{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr}.item{flex-direction:column;align-items:flex-start}.photos{grid-template-columns:1fr 1fr;gap:12px}.albums{grid-template-columns:1fr 1fr;gap:12px}}
+:root{--pink:#e8a9bd;--rose:#bd7896;--pale:#fbf1f4;--ink:#51444d;--muted:#95838d;--line:#eadfe4;--white:#fffdfb;--sage:#a8b8a5;--blue:#a9bdc8;--gold:#c9ad82;--shadow:0 16px 42px #74607112}
+*{box-sizing:border-box}body{margin:0;background:#faf7f6;color:var(--ink);font-family:'Manrope',sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.lock{position:fixed;inset:0;z-index:20;background:linear-gradient(145deg,#fbf4f2,#f4eaf0 52%,#eaf0ee);display:grid;place-items:center;padding:20px}
+.lock-card{width:min(420px,100%);text-align:center;background:#ffffffd9;border:1px solid white;border-radius:30px;padding:38px 28px;box-shadow:var(--shadow)}
+.lock-heart{font-size:42px;color:var(--rose)}.script{font-family:'Allura',cursive;font-size:48px;color:var(--rose);line-height:1.1}
+.lock p{color:var(--muted);font-size:13px}.lock input{width:100%;padding:14px;border:1px solid var(--line);border-radius:14px;text-align:center;letter-spacing:7px;margin:12px 0;outline:none}
+.primary,.soft,.danger{border:0;border-radius:13px;padding:11px 17px;font-weight:600}.primary{background:var(--rose);color:white}.soft{background:#f4eaf0;color:var(--rose)}.danger{background:#fff0f0;color:#b75d68}
+.app{display:none;min-height:100vh}.sidebar{position:fixed;inset:0 0 auto 0;width:100%;height:82px;padding:12px clamp(18px,4vw,58px);background:#ffffffed;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;flex-direction:row;align-items:center;gap:22px;z-index:10}
+.brand{font:600 25px 'Cormorant Garamond',serif;color:var(--rose);text-align:left;margin:0;white-space:nowrap}.brand-sub{text-align:left;font-size:9px;letter-spacing:2px;color:var(--muted);margin:0;white-space:nowrap}
+.nav-label{display:none}.nav-btn{border:0;background:transparent;color:#806b82;text-align:center;padding:11px 14px;border-radius:13px;margin:0 2px;font-size:13px;white-space:nowrap}.nav-btn span{display:none}.nav-btn.active,.nav-btn:hover{background:linear-gradient(120deg,#f8eaf1,#eee9fa);color:#a45f91}
+.sidebar-bottom{margin-left:auto;font-size:11px;color:#9b8297;text-align:right;line-height:1.5;white-space:nowrap}
+main{margin:0 auto;padding:118px clamp(18px,4vw,58px) 60px;max-width:1500px}
+.page{display:none}.page.active{display:block}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--rose);font-weight:700;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}h1{font:clamp(38px,5vw,58px) 'Cormorant Garamond';font-weight:500;margin:8px 0 10px}h2{font:30px 'Cormorant Garamond';font-weight:500}h3{font:22px 'Cormorant Garamond';font-weight:500}
+.sub{color:var(--muted);font-size:14px;line-height:1.7}.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin:20px 0}
+.hero{position:relative;overflow:hidden;min-height:330px;border-radius:28px;background:linear-gradient(120deg,#f4e3e8,#f7f1e9 58%,#e8efeb);display:flex;align-items:center;padding:35px;gap:28px}
+.hero-copy{flex:1;z-index:1}.hero-copy .script{font-size:54px}.hero-photo{width:min(42%,390px);height:260px;border-radius:20px;background:#e9e1e7;object-fit:cover;box-shadow:0 12px 30px #8d52651f}.placeholder{display:grid;place-items:center;color:#9e8794;font-size:13px;text-align:center;padding:15px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:32px 0 14px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{border:1px solid var(--line);background:white;color:#9b7f8b;padding:9px 15px;border-radius:99px;font-size:13px}.tab.active{background:#f4e8ed;color:var(--rose);border-color:#e5cbd5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.profile{display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:start}.avatar{width:130px;height:150px;object-fit:cover;border-radius:17px;background:#f4eaf0}.profile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{background:#f8f4f2;padding:12px;border-radius:12px;min-height:62px}.field small{display:block;color:#b18d9c;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}.field span{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.future-list,.letter-list{display:grid;gap:12px}.future-item,.letter{padding:16px;border:1px solid var(--line);border-radius:15px;background:#fbf8f6}.future-item{display:flex;justify-content:space-between;gap:15px;align-items:center}.future-item.done{opacity:.58}.future-item.done .future-title{text-decoration:line-through}.future-meta{font-size:11px;color:var(--muted);margin-top:5px}
+.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.count-box{text-align:center;padding:20px 10px;border-radius:17px;background:#f7edf1}.count-box strong{display:block;font:38px 'Cormorant Garamond';color:var(--rose)}.count-box span{font-size:10px;letter-spacing:2px;color:#a98594;text-transform:uppercase}
+.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}.album-card{border:1px solid var(--line);border-radius:17px;padding:12px;background:white;text-align:left}.album-cover{height:145px;width:100%;object-fit:cover;border-radius:12px;background:#f4eaf0}.album-card strong{display:block;margin:10px 2px 3px}.album-card small{color:var(--muted);margin-left:2px}
+.polaroid{background:white;padding:10px 10px 16px;box-shadow:0 8px 24px #6e405014;border:1px solid #f5e9ed;transform:rotate(var(--tilt,0deg));transition:.2s}.polaroid:hover{transform:rotate(0) translateY(-3px)}.polaroid img{width:100%;height:190px;object-fit:cover;background:#f4eaf0}.polaroid-note{padding:11px 5px 0;min-height:44px;font-size:17px;line-height:1.3;color:#705563;overflow-wrap:anywhere}.photo-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.photo-actions button{font-size:11px;padding:7px 9px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px;padding:8px 3px}
+.letter{position:relative}.letter .letter-to{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--rose)}.letter .letter-body{font:20px 'Allura';white-space:pre-wrap;line-height:1.4;margin:9px 0}.letter .letter-date{font-size:10px;color:#b49aa5}
+.modal{display:none;position:fixed;inset:0;background:#422b384f;z-index:30;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-card{width:min(560px,100%);max-height:90vh;overflow:auto;background:white;border-radius:23px;padding:24px;box-shadow:0 20px 60px #46233630}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.close{border:0;background:#f4eaf0;color:var(--rose);border-radius:50%;width:34px;height:34px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-row{display:flex;flex-direction:column;gap:6px;margin:10px 0}.form-row label{font-size:11px;letter-spacing:1px;color:#a17f8e;text-transform:uppercase}.form-row input,.form-row textarea,.form-row select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;color:var(--ink);background:#fffdfd;outline-color:#e9a5bd}.form-row textarea{min-height:95px;resize:vertical}
+.empty{text-align:center;padding:35px;color:#b294a1;background:#faf7f6;border:1px dashed #edcfdb;border-radius:16px;font-size:13px}
+.mobile-title{display:none}
+@media(max-width:760px){.sidebar{width:100%;height:auto;min-height:72px;inset:0 0 auto;padding:10px 12px;flex-wrap:wrap;justify-content:center;gap:4px 8px;border-right:0;border-bottom:1px solid var(--line)}.brand,.brand-sub,.nav-label,.sidebar-bottom{display:none}.nav-btn{font-size:11px;text-align:center;padding:9px 10px;margin:0;flex:0 0 auto}.nav-btn span{display:none}main{margin:0;padding:112px 16px 45px}.mobile-title{display:none}.hero{padding:24px;min-height:0;flex-direction:column-reverse;align-items:stretch}.hero-photo{width:100%;height:220px}.grid{grid-template-columns:1fr}.profile{grid-template-columns:95px 1fr;gap:12px}.avatar{width:95px;height:115px}.profile-fields{grid-template-columns:1fr 1fr}.counter{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.section-head{align-items:flex-start}}
+
+/* Refined romantic palette and consistent, readable typography */
+:root{--pink:#e9b8cf;--rose:#a96891;--pale:#f8eff6;--ink:#51475a;--muted:#8e8495;--line:#eadfea;--white:#fffdfd;--sage:#b9c8bd;--blue:#b9c6dc;--gold:#d8c5a7;--shadow:0 16px 42px #74607112}
+body{background:linear-gradient(135deg,#fcf8fb 0%,#f8f5fb 48%,#f7f8fb 100%);font-family:'Manrope',sans-serif}
+h1,h2,h3,.count-box strong{font-family:'Cormorant Garamond',serif}
+.script,.brand{font-family:'Cormorant Garamond',serif;font-style:normal}
+.script{font-size:clamp(30px,4vw,46px);font-weight:500;letter-spacing:.2px}
+.hero{background:linear-gradient(120deg,#f4e4ee,#f0eafa 58%,#e9f0ef)}
+.primary{background:linear-gradient(120deg,#b978a0,#8f7db5);color:white}
+.soft{background:#f2eaf5;color:#95668f}
+.tab.active{background:#f1e8f5;color:#96658f;border-color:#e3d2e8}
+.album-card{display:block;width:100%;color:var(--ink);font:inherit}
+.album-card:hover{border-color:#d9bfdc;transform:translateY(-2px)}
+.album-card .album-open{border:0;background:transparent;padding:0;width:100%;text-align:left;color:inherit}
+.album-card .album-delete{margin:10px 2px 2px}
+.photo-actions button{border-radius:10px}
+@media(max-width:760px){.sidebar{background:#ffffffed;backdrop-filter:blur(14px)}.hero{border-radius:22px}.brand{font-size:22px}}
+
+.sync-badge{margin-left:auto;font-size:11px;font-weight:700;padding:6px 12px;border-radius:999px;background:#f2eaf5;color:#7f6582;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.sync-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#6fae8a}
+.sync-badge.st-sync::before{background:#e0b25c}
+.sync-badge.st-off::before{background:#c98a93}
 </style>
 </head>
 <body>
-<div class="hearts" id="hearts"></div>
-<div class="lock" id="lock"><div class="lock-card" id="lockCard"><div class="beat">♡</div><div class="script">Thel & Kokoe</div><p>our little world, just for us</p>
-<input id="pass" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off" aria-label="Passcode"><button class="primary" style="width:100%" id="openBtn">Open our world</button><p id="lockErr" style="margin:12px 0 0"></p></div></div>
+<div class="lock" id="lockScreen">
+ <div class="lock-card"><div class="lock-heart">♡</div><div class="script">Thel & Kokoe</div><p>our little world, just for us</p>
+  <input id="passcode" type="password" inputmode="numeric" maxlength="6" placeholder="♡  ♡  ♡  ♡  ♡  ♡" aria-label="Passcode">
+  <button class="primary" style="width:100%" onclick="unlock()">Open our world</button><p id="lockError"></p>
+ </div>
+</div>
 <div class="app" id="app">
-<aside class="sidebar"><div class="brand">Thel & Kokoe</div><div class="brand-sub">OUR LITTLE WORLD</div>
-<button class="nav-btn active" data-page="home"><b>⌂</b>Home</button><button class="nav-btn" data-page="days"><b>♡</b>Our Days</button><button class="nav-btn" data-page="gallery"><b>▧</b>Gallery</button><button class="nav-btn" data-page="paradise"><b>✉</b>Paradise</button>
-<div class="side-bottom">made with love, for two ♡<br><button class="soft sm" id="lockBtn">Lock our world</button></div></aside>
-<main>
-<div class="top"><div class="mobile-title">Thel & Kokoe ♡</div><div class="sync sync-s" id="sync">Connecting…</div></div>
-<section class="page active" id="page-home">
-<div class="hero"><div class="hero-copy"><div class="eyebrow">A LITTLE PLACE FOR US</div><h1>Our Little<br>World.</h1><div class="script">Thel & Kokoe ♡</div><p class="sub">Our people, plans, memories and all the little things that make us — us.</p><button class="soft" data-pick="couple">Change our photo ♡</button></div><div id="heroPic"></div></div>
-<div class="head"><div><div class="eyebrow">THE TWO OF US</div><h2>Meet us ♡</h2></div></div>
-<div class="tabs"><button class="tab active" data-tab="profiles">Our Profiles</button><button class="tab" data-tab="future">Our Future ✧</button></div>
-<div id="homeProfiles" class="grid"><div class="panel" id="pf-kokoe"></div><div class="panel" id="pf-thel"></div></div>
-<div id="homeFuture" style="display:none"><div class="panel" style="margin-top:0"><div class="head" style="margin-top:0"><div><h3>Little dreams, big someday.</h3><p class="sub" style="margin:4px 0 0">The things we want to do together.</p></div><button class="primary" data-open="futureModal">＋ Add a plan</button></div><div id="plans" class="list"></div></div></div>
-</section>
-<section class="page" id="page-days"><div class="eyebrow">EVERY DAY WITH YOU</div><h1>Our Days</h1><p class="sub">Every day, every month, every little moment — still choosing us.</p>
-<div class="panel"><div class="eyebrow">SINCE 12 SEPTEMBER 2026</div><h2 id="tLabel">Together for</h2><div class="counter"><div class="cb"><strong id="cy">0</strong><span>Years</span></div><div class="cb"><strong id="cm">0</strong><span>Months</span></div><div class="cb"><strong id="cd">0</strong><span>Days</span></div><div class="cb"><strong id="ct">0</strong><span>Total days</span></div></div></div></section>
-<section class="page" id="page-gallery"><div class="eyebrow">OUR LITTLE MEMORIES</div><h1>Our Gallery</h1><p class="sub">Every photo has a place in our story — synced via Google Drive across both our phones.</p>
-<div id="albumsView"><div class="head"><h2>Our albums</h2><button class="primary" data-open="albumModal">＋ Create album</button></div><div id="albums" class="albums"></div></div>
-<div id="albumView" style="display:none"><div class="head"><div><button class="soft sm" id="backBtn">← All albums</button><h2 id="albumTitle" style="margin:12px 0 0"></h2></div><div class="acts"><button class="danger" id="delAlbum">Delete</button><button class="primary" data-open="photoModal">＋ Add photos</button></div></div><div id="photos" class="photos"></div></div></section>
-<section class="page" id="page-paradise"><div class="eyebrow">WHEN WORDS MISS YOU</div><h1>Our Paradise</h1><p class="sub">For the things we want to say when we’re missing each other.</p>
-<div class="panel"><div class="head" style="margin-top:0"><div><h2>Letters for you ♡</h2></div><button class="primary" data-open="letterModal">＋ Write a letter</button></div><div id="letters" class="list"></div></div></section>
-</main></div>
+ <aside class="sidebar">
+  <div class="brand">Thel & Kokoe</div><div class="brand-sub">OUR LITTLE WORLD</div>
+  <div class="nav-label">OUR SPACE</div>
+  <button class="nav-btn active" data-page="home" onclick="goPage('home')"><span>⌂</span>Home</button>
+  <button class="nav-btn" data-page="days" onclick="goPage('days')"><span>♡</span>Our Days</button>
+  <button class="nav-btn" data-page="gallery" onclick="goPage('gallery')"><span>▧</span>Our Gallery</button>
+  <button class="nav-btn" data-page="paradise" onclick="goPage('paradise')"><span>✉</span>Our Paradise</button>
+  <div class="sidebar-bottom">made with love, for two ♡<br><button class="soft" onclick="lockAgain()">Lock our world</button></div>
+ </aside>
+ <main>
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px"><div class="mobile-title">Thel & Kokoe ♡</div><div class="sync-badge st-sync" id="syncStatus">Connecting…</div></div>
+  <section class="page active" id="page-home">
+   <div class="hero">
+    <div class="hero-copy"><div class="eyebrow">A LITTLE PLACE FOR US</div><h1>Our Little<br>World.</h1><div class="script">Thel & Kokoe ♡</div><p class="sub">A collection of our people, plans, memories and all the little things that make us — us.</p><button class="soft" onclick="chooseImage('couplePhoto')">Change our photo ♡</button><input hidden type="file" id="couplePhoto" accept="image/*" onchange="saveSingleImage(event,'couplePhotoData')"></div>
+    <img class="hero-photo placeholder" id="couplePhotoView" alt="Our photo" src="" onerror="this.style.display='none'">
+   </div>
+   <div class="section-head"><div><div class="eyebrow">THE TWO OF US</div><h2>Meet us</h2></div></div>
+   <div class="tabs"><button class="tab active" onclick="showHomeTab('profiles',this)">Our Profiles</button><button class="tab" onclick="showHomeTab('future',this)">Our Future</button></div>
+   <div id="homeProfiles">
+    <div class="grid">
+     <div class="panel" style="margin-top:0"><div class="section-head"><h3>Kokoe</h3><button class="soft" onclick="editProfile('kokoe')">Edit profile</button></div><div class="profile"><img class="avatar" id="kokoePhotoView" alt="Kokoe's photo"><div class="profile-fields" id="kokoeFields"></div></div><button class="soft" style="margin-top:12px" onclick="chooseImage('kokoePhoto')">Change photo</button><input hidden type="file" id="kokoePhoto" accept="image/*" onchange="saveSingleImage(event,'kokoePhotoData')"></div>
+     <div class="panel" style="margin-top:0"><div class="section-head"><h3>Thel</h3><button class="soft" onclick="editProfile('thel')">Edit profile</button></div><div class="profile"><img class="avatar" id="thelPhotoView" alt="Thel's photo"><div class="profile-fields" id="thelFields"></div></div><button class="soft" style="margin-top:12px" onclick="chooseImage('thelPhoto')">Change photo</button><input hidden type="file" id="thelPhoto" accept="image/*" onchange="saveSingleImage(event,'thelPhotoData')"></div>
+    </div>
+   </div>
+   <div id="homeFuture" style="display:none"><div class="panel"><div class="section-head"><div><h3>Little dreams, big someday.</h3><p class="sub">Let's keep the things we want to do together here.</p></div><button class="primary" onclick="openModal('futureModal')">＋ Add a plan</button></div><div id="futureList" class="future-list"></div></div></div>
+  </section>
+  <section class="page" id="page-days"><div class="eyebrow">EVERY DAY WITH YOU</div><h1>Our Days</h1><p class="sub">Every day, every month, every little moment — still choosing us.</p>
+   <div class="panel"><div class="eyebrow">SINCE 12 SEPTEMBER 2026</div><h2 id="togetherLabel">Our time together</h2><div class="counter"><div class="count-box"><strong id="years">0</strong><span>Years</span></div><div class="count-box"><strong id="months">0</strong><span>Months</span></div><div class="count-box"><strong id="days">0</strong><span>Days</span></div><div class="count-box"><strong id="totalDays">0</strong><span>Total days</span></div></div><p class="sub" style="margin:18px 0 0">The calendar count follows the real dates of each month — including months with 30 and 31 days, and leap years.</p></div>
+  </section>
+  <section class="page" id="page-gallery"><div class="eyebrow">OUR LITTLE MEMORIES</div><h1>Our Gallery</h1><p class="sub">Every photo has a place in our story. Keep them in albums and save them anytime.</p>
+   <div class="section-head"><h2>Our albums</h2><button class="primary" onclick="newAlbum()">＋ Create album</button></div><div id="albumGrid" class="album-grid"></div>
+   <div id="albumDetail" style="display:none"><div class="section-head"><div><button class="soft" onclick="closeAlbum()">← All albums</button><h2 id="albumTitle" style="margin:12px 0 0"></h2></div><button class="primary" onclick="openModal('photoModal')">＋ Add photo</button></div><div id="photoGrid" class="gallery-grid"></div></div>
+  </section>
+  <section class="page" id="page-paradise"><div class="eyebrow">WHEN WORDS MISS YOU</div><h1>Our Paradise</h1><p class="sub">For the things we want to say when we're missing each other, or when a little thought needs a place to stay.</p>
+   <div class="panel"><div class="section-head"><div><h2>Letters for you</h2><p class="sub">Leave a little message for the other to find.</p></div><button class="primary" onclick="openModal('letterModal')">＋ Write a letter</button></div><div id="letterList" class="letter-list"></div></div>
+  </section>
+ </main>
+</div>
 
-<div class="modal" id="profileModal"><div class="mc"><div class="mh"><h2 id="pfTitle">About</h2><button class="close" data-close>×</button></div><form id="pfForm"><input type="hidden" id="pfWho"><div class="fr"><label>Birth date</label><input id="pBirth" type="date"></div><div class="fg"><div class="fr"><label>Favourite colour</label><input id="pColor"></div><div class="fr"><label>Favourite food</label><input id="pFood"></div></div><div class="fr"><label>What do you like most?</label><textarea id="pLike"></textarea></div><div class="fr"><label>What do you dislike most?</label><textarea id="pUnlike"></textarea></div><button class="primary" style="width:100%">Save profile</button></form></div></div>
-<div class="modal" id="futureModal"><div class="mc"><div class="mh"><h2>Add a future plan</h2><button class="close" data-close>×</button></div><form id="plForm"><div class="fr"><label>Plan title</label><input id="plTitle" required placeholder="e.g. Travel to Japan together"></div><div class="fr"><label>When? (optional)</label><input id="plDate" type="date"></div><div class="fr"><label>Little details</label><textarea id="plNote"></textarea></div><button class="primary" style="width:100%">Save our plan</button></form></div></div>
-<div class="modal" id="albumModal"><div class="mc"><div class="mh"><h2>Create an album</h2><button class="close" data-close>×</button></div><form id="alForm"><div class="fr"><label>Album name</label><input id="alName" required placeholder="Our dates, little adventures…"></div><div class="fr"><label>Description (optional)</label><input id="alDesc"></div><button class="primary" style="width:100%">Create album</button></form></div></div>
-<div class="modal" id="photoModal"><div class="mc"><div class="mh"><h2>Add memories</h2><button class="close" data-close>×</button></div><form id="phForm"><div class="fr"><label>Choose photos (many at once)</label><input id="phFile" type="file" accept="image/*" multiple required></div><div class="fr"><label>Note under your Polaroid</label><textarea id="phNote" placeholder="A little note about this memory…"></textarea></div><div class="fr"><label>Font style</label><select id="phFont"><option value="Allura">Soft script — Allura</option><option value="Cormorant Garamond">Editorial — Cormorant</option><option value="Manrope">Minimal — Manrope</option></select></div><button class="primary" style="width:100%">Save memories</button></form></div></div>
-<div class="modal" id="letterModal"><div class="mc"><div class="mh"><h2>Leave a little letter ♡</h2><button class="close" data-close>×</button></div><form id="leForm"><div class="fg"><div class="fr"><label>From</label><select id="leFrom"><option>Thel</option><option>Kokoe</option></select></div><div class="fr"><label>To</label><select id="leTo"><option>Kokoe</option><option>Thel</option></select></div></div><div class="fr"><label>Your message</label><textarea id="leBody" required placeholder="There’s something I want to tell you…"></textarea></div><button class="primary" style="width:100%">Leave this letter</button></form></div></div>
-<div class="lb" id="lb"><img id="lbImg" alt=""><div class="cap" id="lbCap"></div><div class="row"><button class="soft" id="lbPrev">‹</button><button class="soft" id="lbSave">↓ Save</button><button class="soft" id="lbNext">›</button><button class="primary" id="lbClose">Close</button></div></div>
-<input hidden type="file" id="single" accept="image/*">
-<div class="toast" id="toast"></div>
+<div class="modal" id="profileModal"><div class="modal-card"><div class="modal-head"><h2 id="profileModalTitle">Edit profile</h2><button class="close" onclick="closeModal('profileModal')">×</button></div><form id="profileForm"><input type="hidden" id="profileWho"><div class="form-row"><label>Birth Date</label><input id="pBirth" type="date"></div><div class="form-grid"><div class="form-row"><label>Favourite Color</label><input id="pColor"></div><div class="form-row"><label>Favourite Food</label><input id="pFood"></div></div><div class="form-row"><label>What do you like most?</label><textarea id="pLike"></textarea></div><div class="form-row"><label>What do you dislike most?</label><textarea id="pUnlike"></textarea></div><button class="primary" type="submit">Save profile</button></form></div></div>
+<div class="modal" id="futureModal"><div class="modal-card"><div class="modal-head"><h2>Add a future plan</h2><button class="close" onclick="closeModal('futureModal')">×</button></div><form id="futureForm"><div class="form-row"><label>Plan title</label><input id="futureTitle" required placeholder="e.g. Travel to Japan together"></div><div class="form-row"><label>When? (optional)</label><input id="futureDate" type="date"></div><div class="form-row"><label>Little details</label><textarea id="futureNote" placeholder="Add anything you want to remember..."></textarea></div><button class="primary" type="submit">Save our plan</button></form></div></div>
+<div class="modal" id="albumModal"><div class="modal-card"><div class="modal-head"><h2>Create an album</h2><button class="close" onclick="closeModal('albumModal')">×</button></div><form id="albumForm"><div class="form-row"><label>Album name</label><input id="albumName" required placeholder="Our dates, little adventures..."></div><div class="form-row"><label>Description (optional)</label><input id="albumDesc"></div><button class="primary" type="submit">Create album</button></form></div></div>
+<div class="modal" id="photoModal"><div class="modal-card"><div class="modal-head"><h2>Add a memory</h2><button class="close" onclick="closeModal('photoModal')">×</button></div><form id="photoForm"><div class="form-row"><label>Choose photo</label><input id="photoFile" type="file" accept="image/*" required></div><div class="form-row"><label>Note under your Polaroid</label><textarea id="photoNote" placeholder="A little note about this memory..."></textarea></div><div class="form-row"><label>Font style</label><select id="photoFont"><option value="Allura">Soft script — Allura</option><option value="Cormorant Garamond">Editorial — Cormorant</option><option value="Manrope">Minimal — Manrope</option></select></div><button class="primary" type="submit">Save memory</button></form></div></div>
+<div class="modal" id="letterModal"><div class="modal-card"><div class="modal-head"><h2>Leave a little letter ♡</h2><button class="close" onclick="closeModal('letterModal')">×</button></div><form id="letterForm"><div class="form-grid"><div class="form-row"><label>From</label><select id="letterFrom"><option>Thel</option><option>Kokoe</option></select></div><div class="form-row"><label>To</label><select id="letterTo"><option>Kokoe</option><option>Thel</option></select></div></div><div class="form-row"><label>Your message</label><textarea id="letterBody" required placeholder="There's something I want to tell you..."></textarea></div><button class="primary" type="submit">Leave this letter</button></form></div></div>
 
-<script>
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbzkuw8ujAQ4QBKha-xuDjjxIjoYCa2IwANZOMqMaEmGds4ZF5ZfNg4ZtDTmD2L8v_Oow/exec';
-const PASS_HASH = '5135b42a9cfa522d7f467d596216c41b2eb0f651fc1e056f268e8aaea75bf706';
-const START = new Date(2026, 8, 12);
-const CK = 'lw_gas_media_v1';
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getDatabase, ref, set, remove, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).replace(/-/g, '').slice(0, 20);
-
-let S = {}, mode = 'local', cur = null, pending = [], lbList = [], lbI = 0, pickKey = null;
-try { S = JSON.parse(localStorage.getItem(CK) || '{}') } catch (e) { S = {} }
-const cache = () => { try { localStorage.setItem(CK, JSON.stringify(S)) } catch (e) { } };
-
-const isUrl = v => typeof v === 'string' && (/^https?:\/\//i.test(v) || v.startsWith('data:') || v.startsWith('blob:'));
-function assetUrl(v) {
-  if (!v) return '';
-  if (isUrl(v)) return v;
-  return `https://lh3.googleusercontent.com/d/${encodeURIComponent(v)}`;
-}
-
-let tt;
-function toast(m, keep) {
-  const t = $('#toast');
-  t.textContent = m;
-  t.classList.add('show');
-  clearTimeout(tt);
-  if (!keep) tt = setTimeout(() => t.classList.remove('show'), 2600);
-}
-
-function setStatus(s) {
-  const el = $('#sync');
-  if (!el) return;
-  el.className = 'sync ' + (s === 'ok' ? '' : s === 'sync' ? 'sync-s' : 'sync-o');
-  el.textContent = s === 'ok'
-    ? 'Synced ♡'
-    : s === 'sync' ? 'Syncing…'
-    : 'Saved locally';
-}
-
-/* ---------- passcode sha-256 ---------- */
-async function sha256Hex(str) {
-  if (window.crypto && window.crypto.subtle && window.isSecureContext) {
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-    return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
-  }
-  function rotr(n, x) { return (x >>> n) | (x << (32 - n)); }
-  const K = [
-    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
-    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
-    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
-    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
-    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
-    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
-    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
-    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
-  ];
-  const bytes = new TextEncoder().encode(str);
-  const bitLen = bytes.length * 8;
-  const withPad = new Uint8Array(Math.ceil((bytes.length + 9) / 64) * 64);
-  withPad.set(bytes);
-  withPad[bytes.length] = 0x80;
-  const dv = new DataView(withPad.buffer);
-  dv.setUint32(withPad.length - 4, bitLen >>> 0, false);
-  let [h0,h1,h2,h3,h4,h5,h6,h7] = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
-  const w = new Uint32Array(64);
-  for (let i = 0; i < withPad.length; i += 64) {
-    for (let t = 0; t < 16; t++) w[t] = dv.getUint32(i + t * 4, false);
-    for (let t = 16; t < 64; t++) {
-      const s0 = rotr(7, w[t-15]) ^ rotr(18, w[t-15]) ^ (w[t-15] >>> 3);
-      const s1 = rotr(17, w[t-2]) ^ rotr(19, w[t-2]) ^ (w[t-2] >>> 10);
-      w[t] = (w[t-16] + s0 + w[t-7] + s1) >>> 0;
-    }
-    let [a,b,c,d,e,f,g,h] = [h0,h1,h2,h3,h4,h5,h6,h7];
-    for (let t = 0; t < 64; t++) {
-      const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
-      const ch = (e & f) ^ ((~e) & g);
-      const temp1 = (h + S1 + ch + K[t] + w[t]) >>> 0;
-      const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
-      const maj = (a & b) ^ (a & c) ^ (b & c);
-      const temp2 = (S0 + maj) >>> 0;
-      h = g; g = f; f = e; e = (d + temp1) >>> 0;
-      d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
-    }
-    h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0;
-    h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;
-  }
-  return [h0,h1,h2,h3,h4,h5,h6,h7].map(x => x.toString(16).padStart(8, '0')).join('');
-}
-
-/* ---------- google apps script + drive sync ---------- */
-const list = t => Object.entries(S)
-  .filter(([, v]) => v && v.type === t)
-  .map(([id, v]) => ({ id, ...v }))
-  .sort((a, b) => (b.created || 0) - (a.created || 0));
-
-async function gasPost(payload) {
-  const res = await fetch(GAS_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(payload),
-    redirect: 'follow'
-  });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  const text = await res.text();
-  const json = JSON.parse(text);
-  if (json && json.error) throw new Error(json.error);
-  return json;
-}
-
-async function put(id, data) {
-  const merged = { ...(S[id] || {}), ...data };
-  S[id] = merged;
-  cache();
-  render();
-  setStatus('sync');
-  try {
-    await gasPost({ action: 'upsert', id, data: merged });
-    mode = 'cloud';
-    setStatus('ok');
-    return true;
-  } catch (e) {
-    console.error('GAS put error:', e);
-    setStatus('off');
-    toast('Saved locally — will sync when online');
-    return true;
-  }
-}
-
-async function rm(id) {
-  delete S[id];
-  cache();
-  render();
-  setStatus('sync');
-  try {
-    await gasPost({ action: 'delete', id });
-    mode = 'cloud';
-    setStatus('ok');
-  } catch (e) {
-    console.error('GAS delete error:', e);
-    setStatus('off');
-    toast('Removed locally — check connection');
-  }
-}
-
-async function fetchAll() {
-  const res = await fetch(`${GAS_URL}?t=${Date.now()}`, { redirect: 'follow' });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  const json = await res.json();
-  if (json && json.error) throw new Error(json.error);
-  const rows = Array.isArray(json.rows) ? json.rows : [];
-  const next = {};
-  for (const row of rows) {
-    if (row && row.id && row.data && typeof row.data === 'object') {
-      next[row.id] = row.data;
-    }
-  }
-  S = next;
-  cache();
-  render();
-}
-
-let pollTimer = null;
-async function connect() {
-  setStatus('sync');
-  try {
-    await fetchAll();
-    mode = 'cloud';
-    setStatus('ok');
-    if (!pollTimer) {
-      pollTimer = setInterval(async () => {
-        if (!navigator.onLine || document.hidden) return;
-        try {
-          await fetchAll();
-          mode = 'cloud';
-          setStatus('ok');
-        } catch (e) {
-          setStatus('off');
-        }
-      }, 6000);
-    }
-  } catch (e) {
-    console.error('GAS connect error:', e);
-    mode = 'local';
-    setStatus('off');
-  }
-}
-
-/* ---------- images & drive storage ---------- */
-async function shrink(file, max, q) {
-  let b;
-  try {
-    b = await createImageBitmap(file, { imageOrientation: 'from-image' });
-  } catch (e) {
-    b = await new Promise((res, rej) => {
-      const i = new Image();
-      i.onload = () => res(i);
-      i.onerror = rej;
-      i.src = URL.createObjectURL(file);
-    });
-  }
-  const w = b.width || b.naturalWidth, h = b.height || b.naturalHeight;
-  const r = Math.min(1, max / Math.max(w, h));
-  const c = document.createElement('canvas');
-  c.width = Math.max(1, Math.round(w * r));
-  c.height = Math.max(1, Math.round(h * r));
-  const x = c.getContext('2d');
-  x.fillStyle = '#fff';
-  x.fillRect(0, 0, c.width, c.height);
-  x.drawImage(b, 0, 0, c.width, c.height);
-  if (b.close) b.close();
-  return new Promise((res, rej) => c.toBlob(o => o ? res(o) : rej(new Error('encode')), 'image/jpeg', q));
-}
-
-const toData = b => new Promise((res, rej) => {
-  const r = new FileReader();
-  r.onload = () => res(r.result);
-  r.onerror = rej;
-  r.readAsDataURL(b);
+const firebaseApp = initializeApp({
+  databaseURL: "https://ahhalovecounter-default-rtdb.asia-southeast1.firebasedatabase.app"
 });
+const rtdb = getDatabase(firebaseApp);
+const ROOT_PATH = "thel_kokoe_world";
 
-async function uploadToDrive(blob, filename) {
-  const dataUrl = await toData(blob);
-  const base64 = dataUrl.split(',')[1];
-  const res = await gasPost({ action: 'upload', filename, base64 });
-  if (!res || !res.fileId) throw new Error('Drive upload failed');
-  return res.fileId;
+const DB_NAME='ThelKokoeLittleWorld', STORE='records';
+let db, currentAlbum=null, records={}, cloudReady=false;
+const defaults={
+  kokoeProfile:{birth:'',color:'',food:'',like:'',unlike:''},
+  thelProfile:{birth:'',color:'',food:'',like:'',unlike:''},
+  albums:[],plans:[],letters:[]
+};
+
+function setSyncStatus(st) {
+  const el = document.getElementById('syncStatus');
+  if (!el) return;
+  el.className = 'sync-badge ' + (st === 'ok' ? 'st-ok' : st === 'sync' ? 'st-sync' : 'st-off');
+  el.textContent = st === 'ok' ? 'Synced ♡' : st === 'sync' ? 'Syncing…' : 'Saved locally';
 }
 
-async function removeFromDrive(fileIds) {
-  const clean = (fileIds || []).filter(v => v && !isUrl(v));
-  if (!clean.length) return;
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'key'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function getAll(){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readonly'),req=tx.objectStore(STORE).getAll();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function put(key,value){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put({key,value});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function del(key){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(key);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+
+async function save(k, v) {
+  records[k] = v;
+  if (db) await put(k, v);
+  setSyncStatus('sync');
   try {
-    await gasPost({ action: 'delete_files', fileIds: clean });
+    await set(ref(rtdb, ROOT_PATH + '/' + k), v);
+    setSyncStatus('ok');
   } catch (e) {
-    console.warn('Drive delete warning:', e);
+    console.error('Firebase save error:', e);
+    setSyncStatus('off');
   }
 }
 
-async function pickSingle(key, file) {
-  if (!file) return;
-  toast('Uploading photo to Drive…', true);
+async function removeKey(k) {
+  delete records[k];
+  if (db) await del(k);
+  setSyncStatus('sync');
   try {
-    const max = key === 'couple' ? 1200 : 650;
-    const blob = await shrink(file, max, 0.80);
-    const oldVal = (S.set || {})[key];
-    const fileId = await uploadToDrive(blob, `${key}_${uid()}.jpg`);
-    if (await put('set', { type: 'set', [key]: fileId })) {
-      if (oldVal && !isUrl(oldVal)) await removeFromDrive([oldVal]);
-      toast('Photo saved ♡');
+    await remove(ref(rtdb, ROOT_PATH + '/' + k));
+    setSyncStatus('ok');
+  } catch (e) {
+    console.error('Firebase remove error:', e);
+    setSyncStatus('off');
+  }
+}
+
+function shrinkImage(file, maxDim = 960, quality = 0.72) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const w = img.naturalWidth || img.width;
+        const h = img.naturalHeight || img.height;
+        const scale = Math.min(1, maxDim / Math.max(w, h));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(w * scale));
+        canvas.height = Math.max(1, Math.round(h * scale));
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = reader.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function startRealtimeSync() {
+  setSyncStatus('sync');
+  onValue(ref(rtdb, '.info/connected'), (snap) => {
+    if (snap.val() === true) {
+      if (cloudReady) setSyncStatus('ok');
+    } else {
+      setSyncStatus('off');
     }
+  });
+
+  onValue(ref(rtdb, ROOT_PATH), async (snap) => {
+    const remote = snap.val();
+    cloudReady = true;
+    if (remote && typeof remote === 'object') {
+      let changed = false;
+      for (const [k, v] of Object.entries(remote)) {
+        if (JSON.stringify(records[k]) !== JSON.stringify(v)) {
+          records[k] = v;
+          if (db) await put(k, v);
+          changed = true;
+        }
+      }
+      for (const k of Object.keys(records)) {
+        if (remote[k] === undefined && !(k in defaults)) {
+          delete records[k];
+          if (db) await del(k);
+          changed = true;
+        }
+      }
+      for (const [k, v] of Object.entries(defaults)) {
+        if (records[k] === undefined) records[k] = v;
+      }
+      if (changed) {
+        renderAll();
+        if (currentAlbum) renderPhotos();
+      }
+    } else {
+      for (const [k, v] of Object.entries(records)) {
+        if (v !== undefined) {
+          await set(ref(rtdb, ROOT_PATH + '/' + k), v);
+        }
+      }
+    }
+    setSyncStatus('ok');
+  }, (err) => {
+    console.error('Firebase listener error:', err);
+    setSyncStatus('off');
+  });
+}
+
+async function init() {
+  try {
+    db = await openDB();
+    const all = await getAll();
+    all.forEach(x => records[x.key] = x.value);
+    for (const [k, v] of Object.entries(defaults)) {
+      if (records[k] === undefined) {
+        records[k] = v;
+        await put(k, v);
+      }
+    }
+    renderAll();
   } catch (e) {
     console.error(e);
-    toast('Couldn’t upload photo — check Apps Script deployment');
-  }
-}
-
-async function uploadPhotos(files, note, font, album) {
-  let n = 0, fail = 0;
-  for (const f of files) {
-    n++;
-    const pid = 'p' + uid();
-    pending.push({ pid, album });
-    if (cur === album) renderPhotos();
-    toast(`Uploading ${n}/${files.length}…`, true);
-    try {
-      const full = await shrink(f, 1400, 0.80);
-      const p = pending.find(x => x.pid === pid);
-      if (p) { p.src = URL.createObjectURL(full); renderPhotos(); }
-      const fileId = await uploadToDrive(full, `${album}_${pid}.jpg`);
-      if (!await put('ph_' + uid(), {
-        type: 'photo', album, img: fileId, thumb: fileId, note, font, created: Date.now()
-      })) fail++;
-    } catch (e) {
-      fail++;
-      console.error(e);
+    for (const [k, v] of Object.entries(defaults)) {
+      if (records[k] === undefined) records[k] = v;
     }
-    pending = pending.filter(x => x.pid !== pid);
-    renderPhotos();
+    renderAll();
   }
-  toast(fail ? `${fail} photo${fail > 1 ? 's' : ''} couldn’t upload` : 'Memories saved ♡');
+  startRealtimeSync();
 }
 
-async function savePhoto(p) {
-  const url = assetUrl(p.img);
-  try {
-    const res = await fetch(url);
-    const b = await res.blob();
-    const a = document.createElement('a');
-    const objUrl = URL.createObjectURL(b);
-    a.href = objUrl;
-    a.download = `thel-kokoe-${p.id}.jpg`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(objUrl), 2000);
-  } catch (e) {
-    window.open(url, '_blank');
-  }
+function unlock(){if(document.getElementById('passcode').value==='120926'){document.getElementById('lockScreen').style.display='none';document.getElementById('app').style.display='block';}else document.getElementById('lockError').textContent='That code is not quite right. Try again ♡'}
+document.getElementById('passcode').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function lockAgain(){document.getElementById('app').style.display='none';document.getElementById('lockScreen').style.display='grid';document.getElementById('passcode').value=''}
+function goPage(name){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.page===name));}
+function showHomeTab(which,btn){document.getElementById('homeProfiles').style.display=which==='profiles'?'block':'none';document.getElementById('homeFuture').style.display=which==='future'?'block':'none';document.querySelectorAll('#page-home .tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
+function openModal(id){document.getElementById(id).classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+function chooseImage(id){document.getElementById(id).click()}
+
+async function saveSingleImage(e,key){
+  const f=e.target.files[0];if(!f)return;
+  e.target.value='';
+  const maxDim = key === 'couplePhotoData' ? 960 : 520;
+  const dataUrl = await shrinkImage(f, maxDim, 0.72);
+  await save(key, dataUrl);
+  renderImages();
 }
 
-/* ---------- render ---------- */
-function picture(key, cls, alt, ph) {
-  const v = (S.set || {})[key];
-  return v
-    ? `<img class="${cls}" src="${esc(assetUrl(v))}" alt="${esc(alt)}" decoding="async">`
-    : (ph ? `<div class="${cls} ph">${ph}</div>` : '');
-}
+function renderImages(){[['couplePhotoData','couplePhotoView'],['kokoePhotoData','kokoePhotoView'],['thelPhotoData','thelPhotoView']].forEach(([k,id])=>{const el=document.getElementById(id);if(records[k]){el.src=records[k];el.style.display='block';el.classList.remove('placeholder')}else{el.removeAttribute('src');el.style.display=id==='couplePhotoView'?'none':'block';el.classList.add('placeholder');if(id!=='couplePhotoView')el.alt='Add a photo'}})}
+function renderProfile(who){const p=records[who+'Profile']||{};const labels=[['Birth Date',p.birth||'Add your birth date'],['Favourite Color',p.color||'Add your favourite colour'],['Favourite Food',p.food||'Add your favourite food'],['What you like most',p.like||'Add a little detail'],['What you dislike most',p.unlike||'Add a little detail']];document.getElementById(who+'Fields').innerHTML=labels.map(([a,b])=>`<div class="field"><small>${a}</small><span>${escapeHTML(b)}</span></div>`).join('')}
+function editProfile(who){const p=records[who+'Profile']||{};document.getElementById('profileWho').value=who;document.getElementById('profileModalTitle').textContent='About '+(who==='thel'?'Thel':'Kokoe');document.getElementById('pBirth').value=p.birth||'';document.getElementById('pColor').value=p.color||'';document.getElementById('pFood').value=p.food||'';document.getElementById('pLike').value=p.like||'';document.getElementById('pUnlike').value=p.unlike||'';openModal('profileModal')}
+document.getElementById('profileForm').onsubmit=async e=>{e.preventDefault();const who=document.getElementById('profileWho').value;await save(who+'Profile',{birth:pBirth.value,color:pColor.value,food:pFood.value,like:pLike.value,unlike:pUnlike.value});renderProfile(who);closeModal('profileModal')};
+function dateDiff(start,end){let y=end.getFullYear()-start.getFullYear(),m=end.getMonth()-start.getMonth(),d=end.getDate()-start.getDate();if(d<0){m--;const daysPrev=new Date(end.getFullYear(),end.getMonth(),0).getDate();d+=daysPrev}if(m<0){y--;m+=12}return {y,m,d}}
+function renderCounter(){const start=new Date(2026,8,12),now=new Date();const future=now<start;const end=future?start:now;const diff=dateDiff(start,end);document.getElementById('years').textContent=future?0:diff.y;document.getElementById('months').textContent=future?0:diff.m;document.getElementById('days').textContent=future?0:diff.d;document.getElementById('totalDays').textContent=future?0:Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/86400000);document.getElementById('togetherLabel').textContent=future?'Our story begins in':'Together for'}
+function renderPlans(){const el=document.getElementById('futureList'),items=records.plans||[];if(!items.length){el.innerHTML='<div class="empty">Your future is full of possibilities. Add your first little plan ♡</div>';return}el.innerHTML=items.map(p=>`<div class="future-item ${p.done?'done':''}"><div><div class="future-title"><strong>${escapeHTML(p.title)}</strong></div><div class="future-meta">${p.date?new Date(p.date+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'Someday'} ${p.note?' · '+escapeHTML(p.note):''}</div></div><div style="display:flex;gap:6px;flex-shrink:0"><button class="soft" onclick="togglePlan('${p.id}')">${p.done?'Undo':'Done'}</button><button class="danger" onclick="deletePlan('${p.id}')">×</button></div></div>`).join('')}
+document.getElementById('futureForm').onsubmit=async e=>{e.preventDefault();records.plans=records.plans||[];records.plans.push({id:crypto.randomUUID(),title:futureTitle.value,date:futureDate.value,note:futureNote.value,done:false});await save('plans',records.plans);renderPlans();e.target.reset();closeModal('futureModal')};
+async function togglePlan(id){const p=(records.plans||[]).find(x=>x.id===id);if(p){p.done=!p.done;await save('plans',records.plans);renderPlans()}}
+async function deletePlan(id){if(!confirm('Delete this future plan?'))return;records.plans=(records.plans||[]).filter(x=>x.id!==id);await save('plans',records.plans);renderPlans()}
+async function newAlbum(){const name=prompt('What would you like to call this album?');if(!name||!name.trim())return;const desc=prompt('A little description (optional):')||'';const a={id:crypto.randomUUID(),name:name.trim(),desc,created:new Date().toISOString()};records.albums=records.albums||[];records.albums.push(a);await save('albums',records.albums);renderAlbums()}
+function renderAlbums(){const el=document.getElementById('albumGrid'),albs=records.albums||[];if(!albs.length){el.innerHTML='<div class="empty">Create your first album to start collecting memories ♡</div>';return}el.innerHTML=albs.map(a=>{const pics=records['photos_'+a.id]||[];const cover=pics[0]?.image||'';return `<div class="album-card"><button class="album-open" onclick="openAlbum('${a.id}')"><img class="album-cover" src="${cover}" alt=""><strong>${escapeHTML(a.name)}</strong><small>${pics.length} memories · ${escapeHTML(a.desc||'A little collection of us')}</small></button><button class="danger album-delete" onclick="deleteAlbum('${a.id}')">Delete album</button></div>`}).join('')}
+async function deleteAlbum(id){const album=(records.albums||[]).find(x=>x.id===id);if(!album)return;if(!confirm('Delete the album "'+album.name+'" and all photos inside it? This cannot be undone.'))return;records.albums=(records.albums||[]).filter(x=>x.id!==id);await save('albums',records.albums);await removeKey('photos_'+id);if(currentAlbum===id)closeAlbum();renderAlbums()}
+function openAlbum(id){currentAlbum=id;const a=(records.albums||[]).find(x=>x.id===id);if(!a)return;document.getElementById('albumGrid').style.display='none';document.getElementById('albumDetail').style.display='block';document.getElementById('albumTitle').textContent=a.name;renderPhotos()}
+function closeAlbum(){currentAlbum=null;document.getElementById('albumGrid').style.display='grid';document.getElementById('albumDetail').style.display='none'}
+document.getElementById('albumForm').onsubmit=async e=>{e.preventDefault();records.albums=records.albums||[];records.albums.push({id:crypto.randomUUID(),name:albumName.value.trim(),desc:albumDesc.value,created:new Date().toISOString()});await save('albums',records.albums);renderAlbums();e.target.reset();closeModal('albumModal')};
+function renderPhotos(){const el=document.getElementById('photoGrid'),pics=records['photos_'+currentAlbum]||[];if(!pics.length){el.innerHTML='<div class="empty">No photos in this album yet. Add your first memory ♡</div>';return}el.innerHTML=pics.map((p,i)=>`<div class="polaroid" style="--tilt:${i%2===0?'-1deg':'1deg'}"><img src="${p.image}" alt="Memory"><div class="polaroid-note" style="font-family:'${p.font||'Allura'}'">${escapeHTML(p.note||'A little moment with you ♡')}</div><div class="photo-actions"><button class="soft" onclick="downloadPhoto('${p.id}')">↓ Save photo</button><button class="danger" onclick="deletePhoto('${p.id}')">Delete</button></div></div>`).join('')}
 
-function renderProfile(who) {
-  const p = S['pf_' + who] || {}, name = who === 'thel' ? 'Thel' : 'Kokoe';
-  const rows = [
-    ['Birth date', p.birth],
-    ['Favourite colour', p.color],
-    ['Favourite food', p.food],
-    ['Likes most', p.like],
-    ['Dislikes most', p.unlike]
-  ].map(([a, b]) => `<div class="field"><small>${a}</small><span class="${b ? '' : 'dim'}">${b ? esc(b) : 'Add a little detail'}</span></div>`).join('');
-  $('#pf-' + who).innerHTML = `<div class="head" style="margin:0 0 14px"><h3>${name}</h3><button class="soft sm" data-edit="${who}">Edit</button></div><div class="profile">${picture(who, 'avatar', name, '♡')}<div class="fields">${rows}</div></div><button class="soft sm" style="margin-top:12px" data-pick="${who}">Change photo</button>`;
-}
-
-function renderCounter() {
-  const now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), fut = t0 < START;
-  let y = 0, m = 0, d = 0;
-  if (!fut) {
-    y = t0.getFullYear() - START.getFullYear();
-    m = t0.getMonth() - START.getMonth();
-    d = t0.getDate() - START.getDate();
-    if (d < 0) { m--; d += new Date(t0.getFullYear(), t0.getMonth(), 0).getDate(); }
-    if (m < 0) { y--; m += 12; }
-  }
-  $('#cy').textContent = y;
-  $('#cm').textContent = m;
-  $('#cd').textContent = d;
-  $('#ct').textContent = fut ? 0 : Math.round((t0 - START) / 864e5);
-  $('#tLabel').textContent = fut ? 'Our story begins soon' : 'Together for';
-}
-
-function renderPlans() {
-  const el = $('#plans'), a = list('plan').sort((x, y) => (x.done - y.done) || String(x.date || '9').localeCompare(String(y.date || '9')));
-  el.innerHTML = a.length
-    ? a.map(p => `<div class="item ${p.done ? 'done' : ''}"><div><strong>${esc(p.title)}</strong><div class="meta">${p.date ? new Date(p.date + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' }) : 'Someday'}${p.note ? ' · ' + esc(p.note) : ''}</div></div><div class="acts"><button class="soft sm" data-plan="${p.id}">${p.done ? 'Undo' : 'Done ✓'}</button><button class="danger sm" data-delplan="${p.id}">×</button></div></div>`).join('')
-    : '<div class="empty">Your future is full of possibilities. Add your first little plan ♡</div>';
-}
-
-const albumPhotos = id => list('photo').filter(p => p.album === id);
-
-function renderAlbums() {
-  const al = list('album').reverse();
-  $('#albums').innerHTML = al.length
-    ? al.map(a => {
-        const ps = albumPhotos(a.id), c = ps[0];
-        return `<button class="acard" data-album="${a.id}">${c ? `<img class="acover" loading="lazy" decoding="async" src="${esc(assetUrl(c.thumb || c.img))}" alt="">` : '<div class="acover ph">♡</div>'}<strong>${esc(a.name)}</strong><small>${ps.length} memories${a.desc ? ' · ' + esc(a.desc) : ''}</small></button>`;
-      }).join('')
-    : '<div class="empty">Create your first album to start collecting memories ♡</div>';
-}
-
-function renderPhotos() {
-  if (!cur) return;
-  const a = S[cur];
-  if (!a) { closeAlbum(); return; }
-  $('#albumTitle').textContent = a.name;
-  const ps = albumPhotos(cur), pe = pending.filter(x => x.album === cur);
-  const pend = pe.map(p => `<div class="pol"><div class="pend">${p.src ? `<img src="${esc(p.src)}" alt="" style="opacity:.5;cursor:default">` : '♡ …'}</div><div class="note script">uploading…</div></div>`).join('');
-  $('#photos').innerHTML = (pend + ps.map((p, i) => `<div class="pol" style="--t:${i % 2 ? 1 : -1}deg"><img loading="lazy" decoding="async" src="${esc(assetUrl(p.thumb || p.img))}" alt="Memory" data-view="${i}"><div class="note" style="font-family:'${esc(p.font || 'Allura')}','Noto Sans Myanmar',cursive;font-size:${p.font === 'Allura' ? 24 : 17}px">${esc(p.note || 'A little moment with you ♡')}</div><div class="pa"><button class="soft sm" data-save="${p.id}">↓ Save</button><button class="danger sm" data-delph="${p.id}">Delete</button></div></div>`).join('')) || '<div class="empty">No photos yet. Add your first memory ♡</div>';
-}
-
-function renderLetters() {
-  const a = list('letter');
-  $('#letters').innerHTML = a.length
-    ? a.map(l => `<article class="letter"><div class="to">A note from ${esc(l.from)} to ${esc(l.to)}</div><div class="body">${esc(l.body)}</div><div class="dt">${new Date(l.created).toLocaleString()}</div><button class="danger sm" style="margin-top:10px" data-delle="${l.id}">Delete</button></article>`).join('')
-    : '<div class="empty">No letters yet. Leave one for the day it’s needed most ♡</div>';
-}
-
-function render() {
-  $('#heroPic').innerHTML = picture('couple', 'hero-photo', 'Our photo', '♡');
-  renderProfile('kokoe');
-  renderProfile('thel');
-  renderCounter();
-  renderPlans();
+document.getElementById('photoForm').onsubmit=async e=>{
+  e.preventDefault();
+  const f=photoFile.files[0];if(!f||!currentAlbum)return;
+  const noteVal=photoNote.value,fontVal=photoFont.value,albId=currentAlbum;
+  e.target.reset();closeModal('photoModal');
+  const dataUrl=await shrinkImage(f, 960, 0.72);
+  const pics=records['photos_'+albId]||[];
+  pics.push({id:crypto.randomUUID(),image:dataUrl,note:noteVal,font:fontVal});
+  await save('photos_'+albId,pics);
+  if(currentAlbum===albId)renderPhotos();
   renderAlbums();
-  renderPhotos();
-  renderLetters();
-}
-
-/* ---------- ui & lock ---------- */
-const openM = id => $('#' + id).classList.add('show');
-const closeM = el => el.classList.remove('show');
-function goPage(n) {
-  $$('.page').forEach(x => x.classList.toggle('active', x.id === 'page-' + n));
-  $$('.nav-btn').forEach(x => x.classList.toggle('active', x.dataset.page === n));
-  scrollTo(0, 0);
-}
-function closeAlbum() {
-  cur = null;
-  $('#albumsView').style.display = 'block';
-  $('#albumView').style.display = 'none';
-}
-function openLb(i) {
-  lbI = (i + lbList.length) % lbList.length;
-  const p = lbList[lbI];
-  if (!p) return;
-  $('#lbImg').src = assetUrl(p.img);
-  $('#lbCap').textContent = p.note || '';
-  $('#lb').classList.add('show');
-}
-function showApp() {
-  $('#lock').style.display = 'none';
-  $('#app').style.display = 'block';
-}
-
-let unlockBusy = false;
-async function tryUnlock() {
-  if (unlockBusy) return;
-  const v = ($('#pass').value || '').trim();
-  if (!v) return;
-  unlockBusy = true;
-  try {
-    const h = await sha256Hex(v);
-    if (h === PASS_HASH) {
-      try { sessionStorage.setItem('lw_u', '1'); } catch (e) { }
-      $('#lockErr').textContent = '';
-      showApp();
-    } else if (v.length >= 6) {
-      $('#lockErr').textContent = 'That code is not quite right. Try again ♡';
-      const c = $('#lockCard');
-      c.classList.remove('shake');
-      void c.offsetWidth;
-      c.classList.add('shake');
-      $('#pass').value = '';
-    }
-  } finally {
-    unlockBusy = false;
-  }
-}
-
-$('#openBtn').onclick = tryUnlock;
-$('#pass').addEventListener('input', e => {
-  const clean = e.target.value.replace(/\D/g, '').slice(0, 6);
-  if (e.target.value !== clean) e.target.value = clean;
-  if (clean.length === 6) tryUnlock();
-});
-$('#pass').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); tryUnlock(); } });
-$('#lockBtn').onclick = () => {
-  try { sessionStorage.removeItem('lw_u'); } catch (e) { }
-  $('#app').style.display = 'none';
-  $('#lock').style.display = 'grid';
-  $('#pass').value = '';
-  $('#lockErr').textContent = '';
 };
 
-document.addEventListener('click', e => {
-  const t = e.target, c = s => t.closest(s);
-  let x;
-  if (x = c('[data-page]')) return goPage(x.dataset.page);
-  if (x = c('[data-tab]')) {
-    $$('.tab').forEach(b => b.classList.toggle('active', b === x));
-    $('#homeProfiles').style.display = x.dataset.tab === 'profiles' ? 'grid' : 'none';
-    $('#homeFuture').style.display = x.dataset.tab === 'future' ? 'block' : 'none';
-    return;
-  }
-  if (x = c('[data-open]')) return openM(x.dataset.open);
-  if (x = c('[data-close]')) return closeM(x.closest('.modal'));
-  if (t.classList && t.classList.contains('modal')) return closeM(t);
-  if (x = c('[data-pick]')) { pickKey = x.dataset.pick; return $('#single').click(); }
-  if (x = c('[data-edit]')) {
-    const w = x.dataset.edit, p = S['pf_' + w] || {};
-    $('#pfWho').value = w;
-    $('#pfTitle').textContent = 'About ' + (w === 'thel' ? 'Thel' : 'Kokoe');
-    $('#pBirth').value = p.birth || '';
-    $('#pColor').value = p.color || '';
-    $('#pFood').value = p.food || '';
-    $('#pLike').value = p.like || '';
-    $('#pUnlike').value = p.unlike || '';
-    return openM('profileModal');
-  }
-  if (x = c('[data-plan]')) { const p = S[x.dataset.plan]; if (p) put(x.dataset.plan, { done: !p.done }); return; }
-  if (x = c('[data-delplan]')) { if (confirm('Delete this plan?')) rm(x.dataset.delplan); return; }
-  if (x = c('[data-album]')) { cur = x.dataset.album; $('#albumsView').style.display = 'none'; $('#albumView').style.display = 'block'; return renderPhotos(); }
-  if (x = c('[data-view]')) { lbList = albumPhotos(cur); return openLb(+x.dataset.view); }
-  if (x = c('[data-save]')) { const p = S[x.dataset.save]; if (p) savePhoto({ id: x.dataset.save, ...p }); return; }
-  if (x = c('[data-delph]')) {
-    if (!confirm('Delete this photo?')) return;
-    const id = x.dataset.delph, p = S[id];
-    rm(id);
-    if (p) removeFromDrive([p.img]);
-    return;
-  }
-  if (x = c('[data-delle]')) { if (confirm('Delete this letter?')) rm(x.dataset.delle); return; }
+async function downloadPhoto(id){const pics=records['photos_'+currentAlbum]||[],p=pics.find(x=>x.id===id);if(!p)return;const a=document.createElement('a');a.href=p.image;const mime=(p.image.match(/^data:([^;]+)/)||[])[1]||'image/jpeg';const ext=mime.includes('png')?'png':mime.includes('webp')?'webp':mime.includes('gif')?'gif':'jpg';a.download='thel-kokoe-memory-'+id+'.'+ext;document.body.appendChild(a);a.click();a.remove()}
+async function deletePhoto(id){if(!confirm('Delete this photo from the album?'))return;const k='photos_'+currentAlbum;records[k]=(records[k]||[]).filter(x=>x.id!==id);await save(k,records[k]);renderPhotos();renderAlbums()}
+document.getElementById('letterForm').onsubmit=async e=>{e.preventDefault();records.letters=records.letters||[];records.letters.unshift({id:crypto.randomUUID(),from:letterFrom.value,to:letterTo.value,body:letterBody.value,created:new Date().toISOString()});await save('letters',records.letters);renderLetters();e.target.reset();closeModal('letterModal')};
+function renderLetters(){const el=document.getElementById('letterList'),lets=records.letters||[];if(!lets.length){el.innerHTML='<div class="empty">No letters yet. Leave a message for the day one of you needs it most ♡</div>';return}el.innerHTML=lets.map(l=>`<article class="letter"><div class="letter-to">A note from ${escapeHTML(l.from)} to ${escapeHTML(l.to)}</div><div class="letter-body">${escapeHTML(l.body)}</div><div class="letter-date">${new Date(l.created).toLocaleString()}</div><button class="danger" style="margin-top:10px" onclick="deleteLetter('${l.id}')">Delete letter</button></article>`).join('')}
+async function deleteLetter(id){if(!confirm('Delete this letter?'))return;records.letters=(records.letters||[]).filter(x=>x.id!==id);await save('letters',records.letters);renderLetters()}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderAll(){renderImages();renderProfile('kokoe');renderProfile('thel');renderCounter();renderPlans();renderAlbums();renderLetters()}
+
+Object.assign(window, {
+  unlock, lockAgain, goPage, showHomeTab, openModal, closeModal,
+  chooseImage, saveSingleImage, editProfile, togglePlan, deletePlan,
+  newAlbum, deleteAlbum, openAlbum, closeAlbum, downloadPhoto,
+  deletePhoto, deleteLetter
 });
 
-$('#backBtn').onclick = closeAlbum;
-$('#delAlbum').onclick = () => {
-  if (!cur || !confirm('Delete this album and all its photos?')) return;
-  const id = cur;
-  const ps = albumPhotos(id);
-  const ids = ps.map(p => p.img);
-  ps.forEach(p => rm(p.id));
-  closeAlbum();
-  rm(id);
-  removeFromDrive(ids);
-};
-$('#single').onchange = e => { const f = e.target.files[0]; e.target.value = ''; pickSingle(pickKey, f); };
-$('#pfForm').onsubmit = e => {
-  e.preventDefault();
-  put('pf_' + $('#pfWho').value, {
-    type: 'profile',
-    birth: $('#pBirth').value,
-    color: $('#pColor').value,
-    food: $('#pFood').value,
-    like: $('#pLike').value,
-    unlike: $('#pUnlike').value
-  });
-  closeM($('#profileModal'));
-};
-$('#plForm').onsubmit = e => {
-  e.preventDefault();
-  put('pl_' + uid(), {
-    type: 'plan',
-    title: $('#plTitle').value.trim(),
-    date: $('#plDate').value,
-    note: $('#plNote').value,
-    done: false,
-    created: Date.now()
-  });
-  e.target.reset();
-  closeM($('#futureModal'));
-};
-$('#alForm').onsubmit = e => {
-  e.preventDefault();
-  put('al_' + uid(), {
-    type: 'album',
-    name: $('#alName').value.trim(),
-    desc: $('#alDesc').value.trim(),
-    created: Date.now()
-  });
-  e.target.reset();
-  closeM($('#albumModal'));
-};
-$('#leForm').onsubmit = e => {
-  e.preventDefault();
-  put('le_' + uid(), {
-    type: 'letter',
-    from: $('#leFrom').value,
-    to: $('#leTo').value,
-    body: $('#leBody').value,
-    created: Date.now()
-  });
-  e.target.reset();
-  closeM($('#letterModal'));
-};
-$('#phForm').onsubmit = e => {
-  e.preventDefault();
-  const f = [...$('#phFile').files];
-  if (!f.length || !cur) return;
-  const n = $('#phNote').value, ft = $('#phFont').value, a = cur;
-  e.target.reset();
-  closeM($('#photoModal'));
-  uploadPhotos(f, n, ft, a);
-};
-$('#lbClose').onclick = () => $('#lb').classList.remove('show');
-$('#lbPrev').onclick = () => openLb(lbI - 1);
-$('#lbNext').onclick = () => openLb(lbI + 1);
-$('#lbSave').onclick = () => lbList[lbI] && savePhoto(lbList[lbI]);
-
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { $('#lb').classList.remove('show'); $$('.modal.show').forEach(closeM); }
-  if ($('#lb').classList.contains('show')) {
-    if (e.key === 'ArrowLeft') openLb(lbI - 1);
-    if (e.key === 'ArrowRight') openLb(lbI + 1);
-  }
-});
-
-addEventListener('offline', () => setStatus('off'));
-addEventListener('online', () => { setStatus('sync'); connect(); });
-$('#hearts').innerHTML = Array.from({ length: 9 }, (_, i) => `<i style="left:${(i * 11 + 4) % 96}%;font-size:${14 + i % 4 * 6}px;animation-duration:${14 + i * 2}s;animation-delay:${-i * 3}s">♡</i>`).join('');
-setInterval(renderCounter, 60000);
-
-try { if (sessionStorage.getItem('lw_u') === '1') showApp(); } catch (e) { }
-render();
-connect();
+init();
 </script>
 </body>
 </html>
