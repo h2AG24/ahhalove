@@ -2,120 +2,855 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Thel & Kokoe — Our Little World</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Noto+Sans+Myanmar:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--pink:#e8a9bd;--rose:#bd7896;--pale:#fbf1f4;--ink:#51444d;--muted:#95838d;--line:#eadfe4;--white:#fffdfb;--sage:#a8b8a5;--blue:#a9bdc8;--gold:#c9ad82;--shadow:0 16px 42px #74607112}
-*{box-sizing:border-box}body{margin:0;background:#faf7f6;color:var(--ink);font-family:'Manrope',sans-serif}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
-.lock{position:fixed;inset:0;z-index:20;background:linear-gradient(145deg,#fbf4f2,#f4eaf0 52%,#eaf0ee);display:grid;place-items:center;padding:20px}
-.lock-card{width:min(420px,100%);text-align:center;background:#ffffffd9;border:1px solid white;border-radius:30px;padding:38px 28px;box-shadow:var(--shadow)}
-.lock-heart{font-size:42px;color:var(--rose)}.script{font-family:'Allura',cursive;font-size:48px;color:var(--rose);line-height:1.1}
-.lock p{color:var(--muted);font-size:13px}.lock input{width:100%;padding:14px;border:1px solid var(--line);border-radius:14px;text-align:center;letter-spacing:7px;margin:12px 0;outline:none}
-.primary,.soft,.danger{border:0;border-radius:13px;padding:11px 17px;font-weight:600}.primary{background:var(--rose);color:white}.soft{background:#f4eaf0;color:var(--rose)}.danger{background:#fff0f0;color:#b75d68}
-.app{display:none;min-height:100vh}.sidebar{position:fixed;inset:0 0 auto 0;width:100%;height:82px;padding:12px clamp(18px,4vw,58px);background:#ffffffed;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;flex-direction:row;align-items:center;gap:22px;z-index:10}
-.brand{font:600 25px 'Cormorant Garamond',serif;color:var(--rose);text-align:left;margin:0;white-space:nowrap}.brand-sub{text-align:left;font-size:9px;letter-spacing:2px;color:var(--muted);margin:0;white-space:nowrap}
-.nav-label{display:none}.nav-btn{border:0;background:transparent;color:#806b82;text-align:center;padding:11px 14px;border-radius:13px;margin:0 2px;font-size:13px;white-space:nowrap}.nav-btn span{display:none}.nav-btn.active,.nav-btn:hover{background:linear-gradient(120deg,#f8eaf1,#eee9fa);color:#a45f91}
-.sidebar-bottom{margin-left:auto;font-size:11px;color:#9b8297;text-align:right;line-height:1.5;white-space:nowrap}
-main{margin:0 auto;padding:118px clamp(18px,4vw,58px) 60px;max-width:1500px}
-.page{display:none}.page.active{display:block}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--rose);font-weight:700;text-transform:uppercase}
-h1,h2,h3,p{margin-top:0}h1{font:clamp(38px,5vw,58px) 'Cormorant Garamond';font-weight:500;margin:8px 0 10px}h2{font:30px 'Cormorant Garamond';font-weight:500}h3{font:22px 'Cormorant Garamond';font-weight:500}
-.sub{color:var(--muted);font-size:14px;line-height:1.7}.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin:20px 0}
-.hero{position:relative;overflow:hidden;min-height:330px;border-radius:28px;background:linear-gradient(120deg,#f4e3e8,#f7f1e9 58%,#e8efeb);display:flex;align-items:center;padding:35px;gap:28px}
-.hero-copy{flex:1;z-index:1}.hero-copy .script{font-size:54px}.hero-photo{width:min(42%,390px);height:260px;border-radius:20px;background:#e9e1e7;object-fit:cover;box-shadow:0 12px 30px #8d52651f}.placeholder{display:grid;place-items:center;color:#9e8794;font-size:13px;text-align:center;padding:15px}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:32px 0 14px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tab{border:1px solid var(--line);background:white;color:#9b7f8b;padding:9px 15px;border-radius:99px;font-size:13px}.tab.active{background:#f4e8ed;color:var(--rose);border-color:#e5cbd5}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.profile{display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:start}.avatar{width:130px;height:150px;object-fit:cover;border-radius:17px;background:#f4eaf0}.profile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{background:#f8f4f2;padding:12px;border-radius:12px;min-height:62px}.field small{display:block;color:#b18d9c;font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}.field span{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
-.future-list,.letter-list{display:grid;gap:12px}.future-item,.letter{padding:16px;border:1px solid var(--line);border-radius:15px;background:#fbf8f6}.future-item{display:flex;justify-content:space-between;gap:15px;align-items:center}.future-item.done{opacity:.58}.future-item.done .future-title{text-decoration:line-through}.future-meta{font-size:11px;color:var(--muted);margin-top:5px}
-.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.count-box{text-align:center;padding:20px 10px;border-radius:17px;background:#f7edf1}.count-box strong{display:block;font:38px 'Cormorant Garamond';color:var(--rose)}.count-box span{font-size:10px;letter-spacing:2px;color:#a98594;text-transform:uppercase}
-.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}.album-card{border:1px solid var(--line);border-radius:17px;padding:12px;background:white;text-align:left}.album-cover{height:145px;width:100%;object-fit:cover;border-radius:12px;background:#f4eaf0}.album-card strong{display:block;margin:10px 2px 3px}.album-card small{color:var(--muted);margin-left:2px}
-.polaroid{background:white;padding:10px 10px 16px;box-shadow:0 8px 24px #6e405014;border:1px solid #f5e9ed;transform:rotate(var(--tilt,0deg));transition:.2s}.polaroid:hover{transform:rotate(0) translateY(-3px)}.polaroid img{width:100%;height:190px;object-fit:cover;background:#f4eaf0}.polaroid-note{padding:11px 5px 0;min-height:44px;font-size:17px;line-height:1.3;color:#705563;overflow-wrap:anywhere}.photo-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.photo-actions button{font-size:11px;padding:7px 9px}
-.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px;padding:8px 3px}
-.letter{position:relative}.letter .letter-to{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--rose)}.letter .letter-body{font:20px 'Allura';white-space:pre-wrap;line-height:1.4;margin:9px 0}.letter .letter-date{font-size:10px;color:#b49aa5}
-.modal{display:none;position:fixed;inset:0;background:#422b384f;z-index:30;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modal-card{width:min(560px,100%);max-height:90vh;overflow:auto;background:white;border-radius:23px;padding:24px;box-shadow:0 20px 60px #46233630}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.close{border:0;background:#f4eaf0;color:var(--rose);border-radius:50%;width:34px;height:34px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form-row{display:flex;flex-direction:column;gap:6px;margin:10px 0}.form-row label{font-size:11px;letter-spacing:1px;color:#a17f8e;text-transform:uppercase}.form-row input,.form-row textarea,.form-row select{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;color:var(--ink);background:#fffdfd;outline-color:#e9a5bd}.form-row textarea{min-height:95px;resize:vertical}
-.empty{text-align:center;padding:35px;color:#b294a1;background:#faf7f6;border:1px dashed #edcfdb;border-radius:16px;font-size:13px}
-.mobile-title{display:none}
-@media(max-width:760px){.sidebar{width:100%;height:auto;min-height:72px;inset:0 0 auto;padding:10px 12px;flex-wrap:wrap;justify-content:center;gap:4px 8px;border-right:0;border-bottom:1px solid var(--line)}.brand,.brand-sub,.nav-label,.sidebar-bottom{display:none}.nav-btn{font-size:11px;text-align:center;padding:9px 10px;margin:0;flex:0 0 auto}.nav-btn span{display:none}main{margin:0;padding:112px 16px 45px}.mobile-title{display:none}.hero{padding:24px;min-height:0;flex-direction:column-reverse;align-items:stretch}.hero-photo{width:100%;height:220px}.grid{grid-template-columns:1fr}.profile{grid-template-columns:95px 1fr;gap:12px}.avatar{width:95px;height:115px}.profile-fields{grid-template-columns:1fr 1fr}.counter{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}.section-head{align-items:flex-start}}
+:root{
+  --bg: #fdf8fa;
+  --bg-grad: linear-gradient(180deg, #fff9fb 0%, #fcf3f7 55%, #fef8fa 100%);
+  --card: #ffffff;
+  --card-soft: #fdf7f9;
+  --ink: #261720;
+  --muted: #785f6d;
+  --line: #f0dce5;
+  --accent: #d84b83;
+  --accent-soft: #fdebf2;
+  --accent-ink: #b32d64;
+  --rose: #d84b83;
+  --rose-soft: #fdebf2;
+  --danger-bg: #fff0f3;
+  --danger: #c62846;
+  --ok: #1ea362;
+  --shadow: 0 10px 30px rgba(145, 58, 96, 0.065);
+  --shadow-sm: 0 3px 12px rgba(145, 58, 96, 0.045);
+  --radius-xl: 24px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+}
 
-/* Refined romantic palette and consistent, readable typography */
-:root{--pink:#e9b8cf;--rose:#a96891;--pale:#f8eff6;--ink:#51475a;--muted:#8e8495;--line:#eadfea;--white:#fffdfd;--sage:#b9c8bd;--blue:#b9c6dc;--gold:#d8c5a7;--shadow:0 16px 42px #74607112}
-body{background:linear-gradient(135deg,#fcf8fb 0%,#f8f5fb 48%,#f7f8fb 100%);font-family:'Manrope',sans-serif}
-h1,h2,h3,.count-box strong{font-family:'Cormorant Garamond',serif}
-.script,.brand{font-family:'Cormorant Garamond',serif;font-style:normal}
-.script{font-size:clamp(30px,4vw,46px);font-weight:500;letter-spacing:.2px}
-.hero{background:linear-gradient(120deg,#f4e4ee,#f0eafa 58%,#e9f0ef)}
-.primary{background:linear-gradient(120deg,#b978a0,#8f7db5);color:white}
-.soft{background:#f2eaf5;color:#95668f}
-.tab.active{background:#f1e8f5;color:#96658f;border-color:#e3d2e8}
-.album-card{display:block;width:100%;color:var(--ink);font:inherit}
-.album-card:hover{border-color:#d9bfdc;transform:translateY(-2px)}
-.album-card .album-open{border:0;background:transparent;padding:0;width:100%;text-align:left;color:inherit}
-.album-card .album-delete{margin:10px 2px 2px}
-.photo-actions button{border-radius:10px}
-@media(max-width:760px){.sidebar{background:#ffffffed;backdrop-filter:blur(14px)}.hero{border-radius:22px}.brand{font-size:22px}}
+:root[data-theme="dark"]{
+  --bg: #160e13;
+  --bg-grad: linear-gradient(180deg, #180f15 0%, #120b10 100%);
+  --card: #22161e;
+  --card-soft: #2b1c26;
+  --ink: #faeff5;
+  --muted: #b99aa9;
+  --line: #3b2633;
+  --accent: #f06da2;
+  --accent-soft: rgba(240, 109, 162, 0.18);
+  --accent-ink: #ff9ec6;
+  --rose: #f06da2;
+  --rose-soft: rgba(240, 109, 162, 0.18);
+  --danger-bg: rgba(224, 62, 92, 0.18);
+  --danger: #ff7a92;
+  --ok: #38c17d;
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
 
-.sync-badge{margin-left:auto;font-size:11px;font-weight:700;padding:6px 12px;border-radius:999px;background:#f2eaf5;color:#7f6582;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
-.sync-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#6fae8a}
-.sync-badge.st-sync::before{background:#e0b25c}
-.sync-badge.st-off::before{background:#c98a93}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg-grad);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:'Inter','Noto Sans Myanmar',-apple-system,BlinkMacSystemFont,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* Clean Ampersand Styling across display headings */
+.amp{
+  font-family:'Inter',sans-serif;
+  font-style:normal;
+  font-weight:500;
+  opacity:.82;
+  margin:0 2px;
+}
+
+/* SVG Icons */
+.ico{
+  width:17px;height:17px;
+  stroke:currentColor;stroke-width:1.85;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;
+  flex-shrink:0;display:inline-block;vertical-align:middle;
+}
+.ico-sm{width:14px;height:14px}
+.ico-lg{width:22px;height:22px}
+.ico-fill{fill:currentColor;stroke:none}
+
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;transition:transform .15s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease}
+button:active{transform:scale(.97)}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10.5px;letter-spacing:.12em;font-weight:700;
+  color:var(--accent-ink);text-transform:uppercase;
+}
+
+/* Buttons */
+.primary,.soft,.danger{
+  border:0;border-radius:12px;padding:10px 16px;
+  font-weight:600;font-size:13px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+}
+.primary{
+  background:var(--accent);
+  color:#fff;
+  box-shadow:0 6px 18px rgba(216, 75, 131, 0.24);
+}
+.primary:hover{filter:brightness(1.06)}
+.soft{
+  background:var(--accent-soft);
+  color:var(--accent-ink);
+  border:1px solid rgba(216, 75, 131, 0.16);
+}
+.soft:hover{filter:brightness(0.98)}
+.danger{background:var(--danger-bg);color:var(--danger)}
+.danger:hover{filter:brightness(0.97)}
+.sm{padding:7px 11px;font-size:12px;border-radius:10px;gap:5px}
+.icon-btn{width:34px;height:34px;padding:0;border-radius:10px}
+
+/* Lock Screen */
+.lock{
+  position:fixed;inset:0;z-index:50;
+  background:var(--bg-grad);
+  display:grid;place-items:center;padding:20px;
+}
+.lock-card{
+  width:min(400px,100%);
+  text-align:center;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:38px 28px;
+  box-shadow:var(--shadow);
+}
+.lock-badge{
+  width:58px;height:58px;margin:0 auto 14px;border-radius:18px;
+  background:var(--accent-soft);color:var(--accent);
+  display:grid;place-items:center;
+}
+.lock-title{font:700 32px/1.15 'Playfair Display',serif;color:var(--ink);margin:0 0 6px}
+.lock p{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+.lock input{
+  width:100%;padding:14px;
+  border:1.5px solid var(--line);
+  background:var(--card-soft);
+  border-radius:14px;
+  text-align:center;letter-spacing:10px;font-size:20px;
+  margin:6px 0 14px;outline:none;
+}
+.lock input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.shake{animation:shakeX .34s}@keyframes shakeX{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* Desktop Top Bar */
+.app{display:none;min-height:100vh;position:relative;z-index:1}
+.nav-wrap{
+  position:fixed;top:0;left:0;right:0;z-index:20;
+  background:var(--card);
+  border-bottom:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+}
+.sidebar{
+  max-width:1380px;margin:0 auto;
+  height:66px;padding:8px clamp(16px,3vw,36px);
+  display:flex;align-items:center;gap:16px;
+}
+.brand-group{display:flex;flex-direction:column}
+.brand{font:700 20px/1.05 'Playfair Display',serif;color:var(--ink)}
+.brand-sub{font-size:9px;letter-spacing:.18em;color:var(--accent-ink);font-weight:700;margin-top:3px}
+.nav-links{display:flex;align-items:center;gap:4px;margin-left:16px}
+.nav-btn{
+  border:0;background:transparent;color:var(--muted);
+  padding:9px 14px;border-radius:11px;font-size:13px;font-weight:600;
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+}
+.nav-btn:hover{background:var(--card-soft);color:var(--ink)}
+.nav-btn.active{background:var(--accent-soft);color:var(--accent-ink)}
+.sidebar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.sync-badge{
+  font-size:11.5px;font-weight:600;padding:6px 12px;border-radius:999px;
+  background:var(--card-soft);border:1px solid var(--line);
+  color:var(--muted);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+}
+.sync-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.sync-badge.st-sync::before{background:#e5a93c}
+.sync-badge.st-off::before{background:#d65368}
+
+/* Main Container */
+main{max-width:1380px;margin:0 auto;padding:88px clamp(16px,3vw,36px) 64px}
+.page{display:none;animation:fadeSlide .28s ease}
+.page.active{display:block}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h1,h2,h3,p{margin-top:0}
+h1{font:700 clamp(34px,4.5vw,50px)/1.08 'Playfair Display','Noto Sans Myanmar',serif;margin:6px 0 10px;letter-spacing:-0.02em}
+h2{font:700 26px/1.2 'Playfair Display','Noto Sans Myanmar',serif;margin-bottom:4px}
+h3{font:700 20px/1.25 'Playfair Display','Noto Sans Myanmar',serif;margin:0}
+.sub{color:var(--muted);font-size:14px;line-height:1.65}
+
+.panel{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius-lg);
+  padding:22px;
+  box-shadow:var(--shadow);
+  margin:18px 0;
+}
+
+/* Hero Banner — crisp & spacious photo */
+.hero{
+  border-radius:var(--radius-xl);
+  background:var(--card);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow);
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  align-items:center;
+  padding:32px;
+  gap:32px;
+}
+.hero-names{
+  font:600 clamp(26px,3.2vw,36px)/1.15 'Playfair Display',serif;
+  color:var(--rose);margin:0 0 12px;
+}
+.hero-copy .sub{max-width:480px;margin-bottom:16px}
+.mood-strip{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  margin-bottom:20px;padding:10px 14px;border-radius:14px;
+  background:var(--card-soft);border:1px solid var(--line);max-width:500px;
+}
+.mood-pill{
+  font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;
+  background:var(--rose-soft);color:var(--rose);
+  display:inline-flex;align-items:center;gap:5px;
+}
+.mood-note{font-size:12.5px;color:var(--muted)}
+.hero-frame{
+  width:100%;height:340px;
+  border-radius:20px;padding:6px;
+  background:var(--card-soft);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+}
+.hero-photo{width:100%;height:100%;border-radius:16px;object-fit:cover;display:block;background:var(--card-soft)}
+.hero-empty{
+  width:100%;height:100%;border-radius:16px;
+  border:1.5px dashed var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  color:var(--muted);font-size:13px;font-weight:500;
+}
+
+/* Section Headers & Tabs */
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 14px}
+.tabs{
+  display:inline-flex;gap:4px;padding:4px;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:12px;box-shadow:var(--shadow-sm);
+}
+.tab{
+  border:0;background:transparent;color:var(--muted);
+  padding:8px 16px;border-radius:9px;font-size:13px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.tab.active{background:var(--accent);color:#fff}
+
+/* Bento Profiles — larger avatar */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.profile-card{display:flex;flex-direction:column;gap:16px}
+.profile-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.profile-id{display:flex;align-items:center;gap:14px}
+.avatar-wrap{
+  width:96px;height:96px;border-radius:22px;padding:3px;
+  background:var(--card-soft);border:1px solid var(--line);
+  flex-shrink:0;
+}
+.avatar{width:100%;height:100%;object-fit:cover;border-radius:19px;display:block}
+.avatar-ph{width:100%;height:100%;border-radius:19px;background:var(--card-soft);display:grid;place-items:center;color:var(--muted)}
+.profile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field{
+  background:var(--card-soft);
+  border:1px solid var(--line);
+  padding:12px 14px;border-radius:14px;min-height:60px;
+}
+.field.wide{grid-column:1/-1}
+.field small{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;margin-bottom:4px}
+.field span{font-size:13.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.field span.dim{color:var(--muted);opacity:.75;font-style:italic}
+
+/* Future Plans */
+.future-list,.letter-list{display:grid;gap:12px}
+.future-item{
+  display:flex;justify-content:space-between;gap:16px;align-items:center;
+  padding:15px 18px;border-radius:16px;
+  background:var(--card-soft);border:1px solid var(--line);
+}
+.future-item.done{opacity:.58}
+.future-item.done .future-title{text-decoration:line-through}
+.future-meta{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* Counter & Milestones */
+.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.count-box{
+  text-align:center;padding:22px 12px;border-radius:18px;
+  background:var(--card-soft);border:1px solid var(--line);
+}
+.count-box strong{display:block;font:700 42px/1 'Playfair Display',serif;color:var(--accent-ink);margin-bottom:8px}
+.count-box span{font-size:10px;letter-spacing:.18em;color:var(--muted);font-weight:700;text-transform:uppercase}
+.milestones{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:14px}
+.m-card{
+  padding:14px 16px;border-radius:16px;
+  background:var(--card-soft);border:1px solid var(--line);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.m-card.reached{border-color:rgba(30,163,98,.4)}
+.m-tag{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink)}
+.m-card.reached .m-tag{background:rgba(30,163,98,.14);color:var(--ok)}
+
+/* Gallery Albums & Larger Polaroids */
+.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.album-card{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:12px;box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.album-open{border:0;background:transparent;padding:0;width:100%;text-align:left;color:inherit}
+.album-cover{height:190px;width:100%;object-fit:cover;border-radius:14px;background:var(--card-soft);display:block}
+.album-cover-ph{height:190px;width:100%;border-radius:14px;background:var(--card-soft);display:grid;place-items:center;color:var(--muted)}
+.album-card strong{display:block;font-size:15.5px;font-weight:700;margin:12px 4px 3px}
+.album-card small{display:block;color:var(--muted);font-size:12px;margin:0 4px 10px}
+.album-actions-row{display:flex;gap:6px;margin-top:4px}
+.album-actions-row button{flex:1}
+
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px;padding:6px 2px}
+.polaroid{
+  background:var(--card);padding:12px 12px 16px;border-radius:16px;
+  box-shadow:var(--shadow-sm);border:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.polaroid img{width:100%;height:255px;object-fit:cover;border-radius:11px;background:var(--card-soft);display:block;cursor:zoom-in}
+.polaroid-note{padding:12px 4px 2px;min-height:48px;line-height:1.45;color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap}
+.photo-actions{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.photo-actions button{flex:1}
+
+/* Love Letters */
+.letter{
+  padding:20px;border-radius:18px;
+  background:var(--card-soft);border:1px solid var(--line);
+}
+.letter-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.letter .letter-to{font-size:10.5px;letter-spacing:.15em;font-weight:700;text-transform:uppercase;color:var(--accent-ink)}
+.letter .letter-date{font-size:11.5px;color:var(--muted)}
+.letter .letter-body{font:500 22px/1.55 'Caveat','Noto Sans Myanmar',cursive;color:var(--ink);white-space:pre-wrap;margin:8px 0 14px;overflow-wrap:anywhere}
+
+/* Lightbox */
+.lightbox{
+  display:none;position:fixed;inset:0;z-index:60;
+  background:rgba(12, 14, 20, 0.9);
+  backdrop-filter:blur(12px);
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;padding:20px;
+}
+.lightbox.show{display:flex}
+.lightbox img{max-width:min(94vw,980px);max-height:72vh;border-radius:14px;object-fit:contain}
+.lightbox-cap{color:#fff;font-size:20px;text-align:center;max-width:680px;overflow-wrap:anywhere}
+.lightbox-bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+/* Modals */
+.modal{
+  display:none;position:fixed;inset:0;
+  background:rgba(17, 20, 29, 0.45);
+  backdrop-filter:blur(6px);
+  z-index:40;align-items:center;justify-content:center;padding:18px;
+}
+.modal.show{display:flex}
+.modal-card{
+  width:min(540px,100%);max-height:90vh;overflow:auto;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:24px;padding:24px;box-shadow:var(--shadow);
+  animation:fadeSlide .2s ease;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.modal-head h2{margin:0}
+.close{border:0;background:var(--card-soft);color:var(--ink);border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-row{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.form-row label{font-size:10.5px;letter-spacing:.12em;font-weight:700;color:var(--muted);text-transform:uppercase}
+.form-row input,.form-row textarea,.form-row select{
+  width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;
+  color:var(--ink);background:var(--card-soft);outline:none;font-size:14px;
+}
+.form-row input:focus,.form-row textarea:focus,.form-row select:focus{border-color:var(--accent);background:var(--card)}
+.form-row textarea{min-height:84px;resize:vertical}
+
+/* Live Font Preview Box inside Edit / Add Memory Modal */
+.live-preview-box{
+  margin:12px 0 16px;
+  padding:14px 16px;
+  border-radius:14px;
+  background:var(--card-soft);
+  border:1.5px dashed var(--line);
+}
+.live-preview-label{
+  font-size:10px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent-ink);margin-bottom:6px;
+}
+.live-preview-text{
+  min-height:42px;
+  color:var(--ink);
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+
+.empty{
+  text-align:center;padding:38px 20px;color:var(--muted);
+  background:var(--card-soft);border:1.5px dashed var(--line);
+  border-radius:18px;font-size:13.5px;grid-column:1/-1;
+}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:24px;
+  transform:translate(-50%, 14px);
+  background:var(--ink);color:var(--card);
+  padding:10px 18px;border-radius:999px;
+  font-size:13px;font-weight:600;
+  opacity:0;pointer-events:none;
+  transition:opacity .22s ease, transform .22s ease;
+  z-index:80;max-width:90vw;text-align:center;
+  box-shadow:0 10px 28px rgba(0,0,0,.18);
+}
+.toast.show{opacity:1;transform:translate(-50%, 0)}
+
+/* KPay-inspired Clean Mobile Header & Bottom Navigation */
+.mobile-header{display:none}
+@media(max-width:820px){
+  .nav-wrap{display:none}
+  .mobile-header{
+    position:fixed;top:0;left:0;right:0;z-index:20;
+    height:56px;padding:0 16px;
+    background:var(--card);border-bottom:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    box-shadow:var(--shadow-sm);
+  }
+  .mobile-brand{font:700 18px/1 'Playfair Display',serif;color:var(--ink)}
+  .mobile-right{display:flex;align-items:center;gap:6px}
+
+  .mobile-dock{
+    position:fixed;left:0;right:0;bottom:0;z-index:25;
+    height:calc(64px + env(safe-area-inset-bottom,0px));
+    padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px));
+    background:var(--card);
+    border-top:1px solid var(--line);
+    box-shadow:0 -4px 18px rgba(23, 25, 35, 0.06);
+    display:flex;align-items:center;justify-content:space-around;
+  }
+  .dock-btn{
+    flex:1;height:100%;border:0;background:transparent;
+    color:var(--muted);border-radius:12px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    font-size:10.5px;font-weight:600;padding:4px 2px;
+  }
+  .dock-btn .ico{width:20px;height:20px}
+  .dock-btn.active{color:var(--accent-ink);background:var(--accent-soft);font-weight:700}
+
+  main{padding:70px 14px calc(86px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+  .hero{grid-template-columns:1fr;padding:20px;gap:18px}
+  .hero-frame{height:240px}
+  .grid{grid-template-columns:1fr}
+  .counter{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:1fr}
+  .gallery-grid,.album-grid{grid-template-columns:1fr;gap:16px}
+  .polaroid img{height:260px}
+}
+@media(min-width:821px){
+  .mobile-dock{display:none}
+}
+
+/* Soft Floating Hearts Behind UI */
+.bg-hearts{
+  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+.bg-heart{
+  position:absolute;bottom:-48px;
+  color:var(--rose);
+  opacity:0;
+  animation:riseHeart linear infinite;
+}
+@keyframes riseHeart{
+  0%{transform:translateY(0) translateX(0) rotate(-10deg) scale(.85);opacity:0}
+  14%{opacity:.14}
+  50%{transform:translateY(-55vh) translateX(12px) rotate(12deg) scale(1)}
+  86%{opacity:.12}
+  100%{transform:translateY(-112vh) translateX(-8px) rotate(-8deg) scale(1.08);opacity:0}
+}
+
 </style>
 </head>
 <body>
+<div class="bg-hearts" id="bgHearts" aria-hidden="true"></div>
+
 <div class="lock" id="lockScreen">
- <div class="lock-card"><div class="lock-heart">♡</div><div class="script">Thel & Kokoe</div><p>our little world, just for us</p>
-  <input id="passcode" type="password" inputmode="numeric" maxlength="6" placeholder="♡  ♡  ♡  ♡  ♡  ♡" aria-label="Passcode">
-  <button class="primary" style="width:100%" onclick="unlock()">Open our world</button><p id="lockError"></p>
- </div>
-</div>
-<div class="app" id="app">
- <aside class="sidebar">
-  <div class="brand">Thel & Kokoe</div><div class="brand-sub">OUR LITTLE WORLD</div>
-  <div class="nav-label">OUR SPACE</div>
-  <button class="nav-btn active" data-page="home" onclick="goPage('home')"><span>⌂</span>Home</button>
-  <button class="nav-btn" data-page="days" onclick="goPage('days')"><span>♡</span>Our Days</button>
-  <button class="nav-btn" data-page="gallery" onclick="goPage('gallery')"><span>▧</span>Our Gallery</button>
-  <button class="nav-btn" data-page="paradise" onclick="goPage('paradise')"><span>✉</span>Our Paradise</button>
-  <div class="sidebar-bottom">made with love, for two ♡<br><button class="soft" onclick="lockAgain()">Lock our world</button></div>
- </aside>
- <main>
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px"><div class="mobile-title">Thel & Kokoe ♡</div><div class="sync-badge st-sync" id="syncStatus">Connecting…</div></div>
-  <section class="page active" id="page-home">
-   <div class="hero">
-    <div class="hero-copy"><div class="eyebrow">A LITTLE PLACE FOR US</div><h1>Our Little<br>World.</h1><div class="script">Thel & Kokoe ♡</div><p class="sub">A collection of our people, plans, memories and all the little things that make us — us.</p><button class="soft" onclick="chooseImage('couplePhoto')">Change our photo ♡</button><input hidden type="file" id="couplePhoto" accept="image/*" onchange="saveSingleImage(event,'couplePhotoData')"></div>
-    <img class="hero-photo placeholder" id="couplePhotoView" alt="Our photo" src="" onerror="this.style.display='none'">
-   </div>
-   <div class="section-head"><div><div class="eyebrow">THE TWO OF US</div><h2>Meet us</h2></div></div>
-   <div class="tabs"><button class="tab active" onclick="showHomeTab('profiles',this)">Our Profiles</button><button class="tab" onclick="showHomeTab('future',this)">Our Future</button></div>
-   <div id="homeProfiles">
-    <div class="grid">
-     <div class="panel" style="margin-top:0"><div class="section-head"><h3>Kokoe</h3><button class="soft" onclick="editProfile('kokoe')">Edit profile</button></div><div class="profile"><img class="avatar" id="kokoePhotoView" alt="Kokoe's photo"><div class="profile-fields" id="kokoeFields"></div></div><button class="soft" style="margin-top:12px" onclick="chooseImage('kokoePhoto')">Change photo</button><input hidden type="file" id="kokoePhoto" accept="image/*" onchange="saveSingleImage(event,'kokoePhotoData')"></div>
-     <div class="panel" style="margin-top:0"><div class="section-head"><h3>Thel</h3><button class="soft" onclick="editProfile('thel')">Edit profile</button></div><div class="profile"><img class="avatar" id="thelPhotoView" alt="Thel's photo"><div class="profile-fields" id="thelFields"></div></div><button class="soft" style="margin-top:12px" onclick="chooseImage('thelPhoto')">Change photo</button><input hidden type="file" id="thelPhoto" accept="image/*" onchange="saveSingleImage(event,'thelPhotoData')"></div>
+  <div class="lock-card" id="lockCard">
+    <div class="lock-badge">
+      <svg class="ico ico-lg ico-fill" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
     </div>
-   </div>
-   <div id="homeFuture" style="display:none"><div class="panel"><div class="section-head"><div><h3>Little dreams, big someday.</h3><p class="sub">Let's keep the things we want to do together here.</p></div><button class="primary" onclick="openModal('futureModal')">＋ Add a plan</button></div><div id="futureList" class="future-list"></div></div></div>
-  </section>
-  <section class="page" id="page-days"><div class="eyebrow">EVERY DAY WITH YOU</div><h1>Our Days</h1><p class="sub">Every day, every month, every little moment — still choosing us.</p>
-   <div class="panel"><div class="eyebrow">SINCE 12 SEPTEMBER 2026</div><h2 id="togetherLabel">Our time together</h2><div class="counter"><div class="count-box"><strong id="years">0</strong><span>Years</span></div><div class="count-box"><strong id="months">0</strong><span>Months</span></div><div class="count-box"><strong id="days">0</strong><span>Days</span></div><div class="count-box"><strong id="totalDays">0</strong><span>Total days</span></div></div><p class="sub" style="margin:18px 0 0">The calendar count follows the real dates of each month — including months with 30 and 31 days, and leap years.</p></div>
-  </section>
-  <section class="page" id="page-gallery"><div class="eyebrow">OUR LITTLE MEMORIES</div><h1>Our Gallery</h1><p class="sub">Every photo has a place in our story. Keep them in albums and save them anytime.</p>
-   <div class="section-head"><h2>Our albums</h2><button class="primary" onclick="newAlbum()">＋ Create album</button></div><div id="albumGrid" class="album-grid"></div>
-   <div id="albumDetail" style="display:none"><div class="section-head"><div><button class="soft" onclick="closeAlbum()">← All albums</button><h2 id="albumTitle" style="margin:12px 0 0"></h2></div><button class="primary" onclick="openModal('photoModal')">＋ Add photo</button></div><div id="photoGrid" class="gallery-grid"></div></div>
-  </section>
-  <section class="page" id="page-paradise"><div class="eyebrow">WHEN WORDS MISS YOU</div><h1>Our Paradise</h1><p class="sub">For the things we want to say when we're missing each other, or when a little thought needs a place to stay.</p>
-   <div class="panel"><div class="section-head"><div><h2>Letters for you</h2><p class="sub">Leave a little message for the other to find.</p></div><button class="primary" onclick="openModal('letterModal')">＋ Write a letter</button></div><div id="letterList" class="letter-list"></div></div>
-  </section>
- </main>
+    <div class="lock-title">Thel <span class="amp">&amp;</span> Kokoe</div>
+    <p>Our little world, private just for us</p>
+    <input id="passcode" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" aria-label="Passcode">
+    <button class="primary" style="width:100%;padding:13px" onclick="unlock()">
+      <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+      Open our world
+    </button>
+    <p id="lockError" style="margin:12px 0 0;color:var(--danger);min-height:18px"></p>
+  </div>
 </div>
 
-<div class="modal" id="profileModal"><div class="modal-card"><div class="modal-head"><h2 id="profileModalTitle">Edit profile</h2><button class="close" onclick="closeModal('profileModal')">×</button></div><form id="profileForm"><input type="hidden" id="profileWho"><div class="form-row"><label>Birth Date</label><input id="pBirth" type="date"></div><div class="form-grid"><div class="form-row"><label>Favourite Color</label><input id="pColor"></div><div class="form-row"><label>Favourite Food</label><input id="pFood"></div></div><div class="form-row"><label>What do you like most?</label><textarea id="pLike"></textarea></div><div class="form-row"><label>What do you dislike most?</label><textarea id="pUnlike"></textarea></div><button class="primary" type="submit">Save profile</button></form></div></div>
-<div class="modal" id="futureModal"><div class="modal-card"><div class="modal-head"><h2>Add a future plan</h2><button class="close" onclick="closeModal('futureModal')">×</button></div><form id="futureForm"><div class="form-row"><label>Plan title</label><input id="futureTitle" required placeholder="e.g. Travel to Japan together"></div><div class="form-row"><label>When? (optional)</label><input id="futureDate" type="date"></div><div class="form-row"><label>Little details</label><textarea id="futureNote" placeholder="Add anything you want to remember..."></textarea></div><button class="primary" type="submit">Save our plan</button></form></div></div>
-<div class="modal" id="albumModal"><div class="modal-card"><div class="modal-head"><h2>Create an album</h2><button class="close" onclick="closeModal('albumModal')">×</button></div><form id="albumForm"><div class="form-row"><label>Album name</label><input id="albumName" required placeholder="Our dates, little adventures..."></div><div class="form-row"><label>Description (optional)</label><input id="albumDesc"></div><button class="primary" type="submit">Create album</button></form></div></div>
-<div class="modal" id="photoModal"><div class="modal-card"><div class="modal-head"><h2>Add a memory</h2><button class="close" onclick="closeModal('photoModal')">×</button></div><form id="photoForm"><div class="form-row"><label>Choose photo</label><input id="photoFile" type="file" accept="image/*" required></div><div class="form-row"><label>Note under your Polaroid</label><textarea id="photoNote" placeholder="A little note about this memory..."></textarea></div><div class="form-row"><label>Font style</label><select id="photoFont"><option value="Allura">Soft script — Allura</option><option value="Cormorant Garamond">Editorial — Cormorant</option><option value="Manrope">Minimal — Manrope</option></select></div><button class="primary" type="submit">Save memory</button></form></div></div>
-<div class="modal" id="letterModal"><div class="modal-card"><div class="modal-head"><h2>Leave a little letter ♡</h2><button class="close" onclick="closeModal('letterModal')">×</button></div><form id="letterForm"><div class="form-grid"><div class="form-row"><label>From</label><select id="letterFrom"><option>Thel</option><option>Kokoe</option></select></div><div class="form-row"><label>To</label><select id="letterTo"><option>Kokoe</option><option>Thel</option></select></div></div><div class="form-row"><label>Your message</label><textarea id="letterBody" required placeholder="There's something I want to tell you..."></textarea></div><button class="primary" type="submit">Leave this letter</button></form></div></div>
+<div class="app" id="app">
+  <!-- Desktop Top Bar -->
+  <div class="nav-wrap">
+    <aside class="sidebar">
+      <div class="brand-group">
+        <div class="brand">Thel <span class="amp">&amp;</span> Kokoe</div>
+        <div class="brand-sub">OUR LITTLE WORLD</div>
+      </div>
+      <div class="nav-links">
+        <button class="nav-btn active" data-page="home" onclick="goPage('home')">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Home
+        </button>
+        <button class="nav-btn" data-page="days" onclick="goPage('days')">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Our Days
+        </button>
+        <button class="nav-btn" data-page="gallery" onclick="goPage('gallery')">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" ry="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          Gallery
+        </button>
+        <button class="nav-btn" data-page="paradise" onclick="goPage('paradise')">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          Paradise
+        </button>
+      </div>
+      <div class="sidebar-right">
+        <div class="sync-badge st-sync" id="syncStatus">Connecting…</div>
+        <button class="soft sm icon-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle Light / Dark theme" aria-label="Toggle Theme"></button>
+        <button class="soft sm" onclick="lockAgain()">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Lock
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mobile Top Header -->
+  <header class="mobile-header">
+    <div class="mobile-brand">Thel <span class="amp">&amp;</span> Kokoe</div>
+    <div class="mobile-right">
+      <div class="sync-badge st-sync" id="syncStatusMobile">Connecting…</div>
+      <button class="soft sm icon-btn" id="themeBtnMobile" onclick="toggleTheme()" aria-label="Toggle Theme"></button>
+      <button class="soft sm icon-btn" onclick="lockAgain()" title="Lock" aria-label="Lock">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- KPay-inspired Mobile Bottom Navigation Dock -->
+  <nav class="mobile-dock" aria-label="Mobile Navigation">
+    <button class="dock-btn active" data-page="home" onclick="goPage('home')">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="dock-btn" data-page="days" onclick="goPage('days')">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>Days</span>
+    </button>
+    <button class="dock-btn" data-page="gallery" onclick="goPage('gallery')">
+      <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" ry="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>Gallery</span>
+    </button>
+    <button class="dock-btn" data-page="paradise" onclick="goPage('paradise')">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      <span>Paradise</span>
+    </button>
+  </nav>
+
+  <main>
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">A LITTLE PLACE FOR US</div>
+          <h1>Our Little World.</h1>
+          <div class="hero-names">Thel <span class="amp">&amp;</span> Kokoe</div>
+          <p class="sub">A collection of our people, plans, memories and all the little things that make us — us.</p>
+
+          <div class="mood-strip">
+            <span class="mood-pill" id="moodBadge">Missing you</span>
+            <span class="mood-note" id="moodNote">Tap Set Vibe to share a little feeling</span>
+            <button class="soft sm" style="margin-left:auto" onclick="openModal('moodModal')">Set Vibe</button>
+          </div>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="primary" onclick="chooseImage('couplePhoto')">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              Change our photo
+            </button>
+            <button class="soft sm" id="removeCoupleBtn" style="display:none" onclick="clearSingleImage('couplePhotoData')">Remove</button>
+            <button class="soft" onclick="goPage('days')">
+              Our Days
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+          <input hidden type="file" id="couplePhoto" accept="image/*" onchange="saveSingleImage(event,'couplePhotoData')">
+        </div>
+        <div class="hero-frame">
+          <div class="hero-empty" id="couplePlaceholder">
+            <svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" ry="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Add a favourite photo of us</span>
+          </div>
+          <img class="hero-photo" id="couplePhotoView" alt="Our photo" style="display:none">
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">THE TWO OF US</div>
+          <h2>Meet us</h2>
+        </div>
+        <div class="tabs">
+          <button class="tab active" onclick="showHomeTab('profiles',this)">Our Profiles</button>
+          <button class="tab" onclick="showHomeTab('future',this)">Our Future</button>
+        </div>
+      </div>
+
+      <div id="homeProfiles">
+        <div class="grid">
+          <div class="panel profile-card" style="margin:0">
+            <div class="profile-top">
+              <div class="profile-id">
+                <div class="avatar-wrap" id="kokoeAvatarBox"><div class="avatar-ph"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div></div>
+                <div>
+                  <div class="eyebrow">HER</div>
+                  <h3>Kokoe</h3>
+                  <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+                    <button class="soft sm" onclick="chooseImage('kokoePhoto')">Change photo</button>
+                    <button class="danger sm" id="removeKokoeBtn" style="display:none" onclick="clearSingleImage('kokoePhotoData')">Remove</button>
+                  </div>
+                </div>
+              </div>
+              <button class="soft sm" onclick="editProfile('kokoe')">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                Edit
+              </button>
+            </div>
+            <div class="profile-fields" id="kokoeFields"></div>
+            <input hidden type="file" id="kokoePhoto" accept="image/*" onchange="saveSingleImage(event,'kokoePhotoData')">
+          </div>
+
+          <div class="panel profile-card" style="margin:0">
+            <div class="profile-top">
+              <div class="profile-id">
+                <div class="avatar-wrap" id="thelAvatarBox"><div class="avatar-ph"><svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div></div>
+                <div>
+                  <div class="eyebrow">HIM</div>
+                  <h3>Thel</h3>
+                  <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap">
+                    <button class="soft sm" onclick="chooseImage('thelPhoto')">Change photo</button>
+                    <button class="danger sm" id="removeThelBtn" style="display:none" onclick="clearSingleImage('thelPhotoData')">Remove</button>
+                  </div>
+                </div>
+              </div>
+              <button class="soft sm" onclick="editProfile('thel')">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                Edit
+              </button>
+            </div>
+            <div class="profile-fields" id="thelFields"></div>
+            <input hidden type="file" id="thelPhoto" accept="image/*" onchange="saveSingleImage(event,'thelPhotoData')">
+          </div>
+        </div>
+      </div>
+
+      <div id="homeFuture" style="display:none">
+        <div class="panel" style="margin-top:0">
+          <div class="section-head" style="margin-top:0">
+            <div>
+              <h3>Little dreams, big someday.</h3>
+              <p class="sub" style="margin:4px 0 0">Let's keep the things we want to do together here.</p>
+            </div>
+            <button class="primary" onclick="openModal('futureModal')">
+              <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add a plan
+            </button>
+          </div>
+          <div id="futureList" class="future-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-days">
+      <div class="eyebrow">EVERY DAY WITH YOU</div>
+      <h1>Our Days</h1>
+      <p class="sub">Every day, every month, every little moment — still choosing us.</p>
+      <div class="panel">
+        <div class="eyebrow">SINCE 12 SEPTEMBER 2026</div>
+        <h2 id="togetherLabel">Together for</h2>
+        <div class="counter">
+          <div class="count-box"><strong id="years">0</strong><span>Years</span></div>
+          <div class="count-box"><strong id="months">0</strong><span>Months</span></div>
+          <div class="count-box"><strong id="days">0</strong><span>Days</span></div>
+          <div class="count-box"><strong id="totalDays">0</strong><span>Total days</span></div>
+        </div>
+        <div class="section-head" style="margin:24px 0 6px">
+          <div>
+            <div class="eyebrow">COUNTDOWN MILESTONES</div>
+            <h3>Little moments ahead</h3>
+          </div>
+        </div>
+        <div class="milestones" id="milestonesGrid"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-gallery">
+      <div class="eyebrow">OUR LITTLE MEMORIES</div>
+      <h1>Our Gallery</h1>
+      <p class="sub">Every photo has a place in our story. Tap any photo to view it large or edit its note &amp; font.</p>
+      <div id="albumsSection">
+        <div class="section-head">
+          <h2>All Albums</h2>
+          <button class="primary" onclick="openModal('albumModal')">
+            <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Create album
+          </button>
+        </div>
+        <div id="albumGrid" class="album-grid"></div>
+      </div>
+      <div id="albumDetail" style="display:none">
+        <div class="section-head">
+          <div>
+            <button class="soft sm" onclick="closeAlbum()">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              All Albums
+            </button>
+            <h2 id="albumTitle" style="margin:12px 0 0"></h2>
+          </div>
+          <button class="primary" onclick="openModal('photoModal')">
+            <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add photo
+          </button>
+        </div>
+        <div id="photoGrid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-paradise">
+      <div class="eyebrow">WHEN WORDS MISS YOU</div>
+      <h1>Our Paradise</h1>
+      <p class="sub">For the things we want to say when we're missing each other, or when a little thought needs a place to stay.</p>
+      <div class="panel">
+        <div class="section-head" style="margin-top:0">
+          <div>
+            <h2>Letters for you</h2>
+            <p class="sub" style="margin:4px 0 0">Leave a little message for the other to find.</p>
+          </div>
+          <button class="primary" onclick="openModal('letterModal')">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            Write a letter
+          </button>
+        </div>
+        <div id="letterList" class="letter-list"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Hidden input for custom album cover photo -->
+<input hidden type="file" id="albumCoverInput" accept="image/*" onchange="handleCustomAlbumCover(event)">
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <img id="lbImg" alt="Memory preview">
+  <div class="lightbox-cap" id="lbCap"></div>
+  <div class="lightbox-bar">
+    <button class="soft sm" onclick="stepLightbox(-1)">
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Prev
+    </button>
+    <button class="soft sm" onclick="downloadCurrentLightbox()">
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Save
+    </button>
+    <button class="soft sm" onclick="stepLightbox(1)">
+      Next
+      <svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <button class="primary sm" onclick="closeLightbox()">Close</button>
+  </div>
+</div>
+
+<!-- Modals -->
+<div class="modal" id="moodModal"><div class="modal-card"><div class="modal-head"><h2>Send a little vibe</h2><button class="close" onclick="closeModal('moodModal')"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><form id="moodForm"><div class="form-row"><label>Current mood</label><select id="moodSelect"><option value="Missing you">Missing you</option><option value="Thinking of you">Thinking of you</option><option value="Coffee & cozy">Coffee <span class="amp">&amp;</span> cozy</option><option value="Extra happy today">Extra happy today</option><option value="Sleepy & warm">Sleepy <span class="amp">&amp;</span> warm</option></select></div><div class="form-row"><label>Short sweet note (optional)</label><input id="moodText" maxlength="80" placeholder="e.g. Wish you were right here..."></div><button class="primary" style="width:100%" type="submit">Update vibe</button></form></div></div>
+
+<div class="modal" id="profileModal"><div class="modal-card"><div class="modal-head"><h2 id="profileModalTitle">Edit profile</h2><button class="close" onclick="closeModal('profileModal')"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><form id="profileForm"><input type="hidden" id="profileWho"><div class="form-row"><label>Birth Date</label><input id="pBirth" type="date"></div><div class="form-grid"><div class="form-row"><label>Favourite Color</label><input id="pColor"></div><div class="form-row"><label>Favourite Food</label><input id="pFood"></div></div><div class="form-row"><label>What do you like most?</label><textarea id="pLike"></textarea></div><div class="form-row"><label>What do you dislike most?</label><textarea id="pUnlike"></textarea></div><button class="primary" style="width:100%" type="submit">Save profile</button></form></div></div>
+
+<div class="modal" id="futureModal"><div class="modal-card"><div class="modal-head"><h2>Add a future plan</h2><button class="close" onclick="closeModal('futureModal')"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><form id="futureForm"><div class="form-row"><label>Plan title</label><input id="futureTitle" required placeholder="e.g. Travel to Japan together"></div><div class="form-row"><label>When? (optional)</label><input id="futureDate" type="date"></div><div class="form-row"><label>Little details</label><textarea id="futureNote" placeholder="Add anything you want to remember..."></textarea></div><button class="primary" style="width:100%" type="submit">Save our plan</button></form></div></div>
+
+<div class="modal" id="albumModal"><div class="modal-card"><div class="modal-head"><h2>Create an album</h2><button class="close" onclick="closeModal('albumModal')"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><form id="albumForm"><div class="form-row"><label>Album name</label><input id="albumName" required placeholder="Our dates, little adventures..."></div><div class="form-row"><label>Description (optional)</label><input id="albumDesc"></div><button class="primary" style="width:100%" type="submit">Create album</button></form></div></div>
+
+<!-- Add Memory Modal with 5 Font Styles & Live Preview -->
+<div class="modal" id="photoModal"><div class="modal-card"><div class="modal-head"><h2>Add a memory</h2><button class="close" onclick="closeModal('photoModal')"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><form id="photoForm">
+  <div class="form-row"><label>Choose photo</label><input id="photoFile" type="file" accept="image/*" required></div>
+  <div class="form-row"><label>Note under your photo</label><textarea id="photoNote" oninput="updatePhotoLivePreview()" placeholder="A little note about this memory..."></textarea></div>
+  <div class="form-row"><label>Font style (5 styles)</label>
+    <select id="photoFont" onchange="updatePhotoLivePreview()">
+      <option value="Caveat">1. Handwritten — Caveat</option>
+      <option value="Playfair Display">2. Editorial Serif — Playfair Display</option>
+      <option value="Instrument Serif">3. Classic Italic — Instrument Serif</option>
+      <option value="Inter">4. Clean Sans — Inter</option>
+      <option value="JetBrains Mono">5. Typewriter Mono — JetBrains Mono</option>
+    </select>
+  </div>
+  <div class="live-preview-box">
+    <div class="live-preview-label">Live Preview (No save needed)</div>
+    <div class="live-preview-text" id="photoLivePreview">A little moment with you</div>
+  </div>
+  <button class="primary" style="width:100%" type="submit">Save memory</button>
+</form></div></div>
+
+<!-- Edit Gallery Photo Note & Font Modal with Live Preview -->
+<div class="modal" id="editPhotoModal"><div class="modal-card"><div class="modal-head"><h2>Edit note <span class="amp">&amp;</span> font</h2><button class="close" onclick="closeModal('editPhotoModal')"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><form id="editPhotoForm">
+  <input type="hidden" id="editPhotoId">
+  <div class="form-row"><label>Photo note</label><textarea id="editPhotoNote" oninput="updateEditLivePreview()" placeholder="Write a note for this photo..."></textarea></div>
+  <div class="form-row"><label>Font style (5 styles)</label>
+    <select id="editPhotoFont" onchange="updateEditLivePreview()">
+      <option value="Caveat">1. Handwritten — Caveat</option>
+      <option value="Playfair Display">2. Editorial Serif — Playfair Display</option>
+      <option value="Instrument Serif">3. Classic Italic — Instrument Serif</option>
+      <option value="Inter">4. Clean Sans — Inter</option>
+      <option value="JetBrains Mono">5. Typewriter Mono — JetBrains Mono</option>
+    </select>
+  </div>
+  <div class="live-preview-box">
+    <div class="live-preview-label">Live Preview</div>
+    <div class="live-preview-text" id="editPhotoLivePreview"></div>
+  </div>
+  <button class="primary" style="width:100%" type="submit">Save changes</button>
+</form></div></div>
+
+<div class="modal" id="letterModal"><div class="modal-card"><div class="modal-head"><h2>Leave a little letter</h2><button class="close" onclick="closeModal('letterModal')"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><form id="letterForm"><div class="form-grid"><div class="form-row"><label>From</label><select id="letterFrom"><option>Thel</option><option>Kokoe</option></select></div><div class="form-row"><label>To</label><select id="letterTo"><option>Kokoe</option><option>Thel</option></select></div></div><div class="form-row"><label>Your message</label><textarea id="letterBody" required placeholder="There's something I want to tell you..."></textarea></div><button class="primary" style="width:100%" type="submit">Leave this letter</button></form></div></div>
+
+<!-- Confirm Modal -->
+<div class="modal" id="confirmModal"><div class="modal-card" style="max-width:400px;text-align:center"><h2 id="confirmTitle" style="margin-bottom:8px">Are you sure?</h2><p class="sub" id="confirmText" style="margin-bottom:20px"></p><div style="display:flex;gap:10px;justify-content:center"><button class="soft" style="flex:1" onclick="resolveConfirm(false)">Cancel</button><button class="danger" style="flex:1" id="confirmOkBtn" onclick="resolveConfirm(true)">Delete</button></div></div></div>
+
+<div class="toast" id="toast"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -126,20 +861,68 @@ const firebaseApp = initializeApp({
 });
 const rtdb = getDatabase(firebaseApp);
 const ROOT_PATH = "thel_kokoe_world";
+const START_DATE = new Date(2026, 8, 12);
 
-const DB_NAME='ThelKokoeLittleWorld', STORE='records';
-let db, currentAlbum=null, records={}, cloudReady=false;
+const DB_NAME='ThelKokoeLittleWorld', STORE='records', THEME_KEY='tl_theme_v1';
+let db, currentAlbum=null, coverTargetAlbumId=null, records={}, cloudReady=false, lbIndex=0, confirmResolver=null, toastTimer=null;
+
+const SVG_SUN = '<svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+const SVG_MOON = '<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+const SVG_HEART_SM = '<svg class="ico ico-sm ico-fill" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+
 const defaults={
   kokoeProfile:{birth:'',color:'',food:'',like:'',unlike:''},
   thelProfile:{birth:'',color:'',food:'',like:'',unlike:''},
+  mood:{tag:'Missing you',note:'Tap Set Vibe to share a little feeling'},
   albums:[],plans:[],letters:[]
 };
 
+function showToast(msg){
+  const el=document.getElementById('toast');
+  if(!el)return;
+  el.textContent=msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>el.classList.remove('show'),2400);
+}
+
+function askConfirm(title,text,okLabel='Delete'){
+  return new Promise(resolve=>{
+    confirmResolver=resolve;
+    document.getElementById('confirmTitle').textContent=title;
+    document.getElementById('confirmText').textContent=text;
+    document.getElementById('confirmOkBtn').textContent=okLabel;
+    openModal('confirmModal');
+  });
+}
+function resolveConfirm(val){
+  closeModal('confirmModal');
+  if(confirmResolver){const r=confirmResolver;confirmResolver=null;r(val)}
+}
+
+function applyTheme(t){
+  if(t==='dark') document.documentElement.setAttribute('data-theme','dark');
+  else document.documentElement.removeAttribute('data-theme');
+  try{localStorage.setItem(THEME_KEY,t)}catch(e){}
+  const iconHtml=t==='dark'?SVG_SUN:SVG_MOON;
+  const b1=document.getElementById('themeBtn');
+  const b2=document.getElementById('themeBtnMobile');
+  if(b1) b1.innerHTML=iconHtml;
+  if(b2) b2.innerHTML=iconHtml;
+}
+function toggleTheme(){
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  applyTheme(isDark?'light':'dark');
+}
+try{applyTheme(localStorage.getItem(THEME_KEY)||'light')}catch(e){}
+
 function setSyncStatus(st) {
-  const el = document.getElementById('syncStatus');
-  if (!el) return;
-  el.className = 'sync-badge ' + (st === 'ok' ? 'st-ok' : st === 'sync' ? 'st-sync' : 'st-off');
-  el.textContent = st === 'ok' ? 'Synced ♡' : st === 'sync' ? 'Syncing…' : 'Saved locally';
+  const cls = 'sync-badge ' + (st === 'ok' ? 'st-ok' : st === 'sync' ? 'st-sync' : 'st-off');
+  const txt = st === 'ok' ? 'Synced' : st === 'sync' ? 'Syncing…' : 'Saved locally';
+  ['syncStatus','syncStatusMobile'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el){el.className=cls;el.textContent=txt}
+  });
 }
 
 function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:'key'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
@@ -157,6 +940,7 @@ async function save(k, v) {
   } catch (e) {
     console.error('Firebase save error:', e);
     setSyncStatus('off');
+    showToast('Saved locally — check Firebase rules or connection');
   }
 }
 
@@ -173,7 +957,7 @@ async function removeKey(k) {
   }
 }
 
-function shrinkImage(file, maxDim = 960, quality = 0.72) {
+function shrinkImage(file, maxDim = 1120, quality = 0.76) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
@@ -271,69 +1055,381 @@ async function init() {
   startRealtimeSync();
 }
 
-function unlock(){if(document.getElementById('passcode').value==='120926'){document.getElementById('lockScreen').style.display='none';document.getElementById('app').style.display='block';}else document.getElementById('lockError').textContent='That code is not quite right. Try again ♡'}
+function unlock(){
+  if(document.getElementById('passcode').value==='120926'){
+    document.getElementById('lockScreen').style.display='none';
+    document.getElementById('app').style.display='block';
+  }else{
+    document.getElementById('lockError').textContent='That code is not quite right. Try again.';
+    const c=document.getElementById('lockCard');
+    c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');
+  }
+}
+document.getElementById('passcode').addEventListener('input',e=>{if(e.target.value.length===6)unlock()});
 document.getElementById('passcode').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
-function lockAgain(){document.getElementById('app').style.display='none';document.getElementById('lockScreen').style.display='grid';document.getElementById('passcode').value=''}
-function goPage(name){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+name).classList.add('active');document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.page===name));}
-function showHomeTab(which,btn){document.getElementById('homeProfiles').style.display=which==='profiles'?'block':'none';document.getElementById('homeFuture').style.display=which==='future'?'block':'none';document.querySelectorAll('#page-home .tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
-function openModal(id){document.getElementById(id).classList.add('show')}
+function lockAgain(){document.getElementById('app').style.display='none';document.getElementById('lockScreen').style.display='grid';document.getElementById('passcode').value='';document.getElementById('lockError').textContent=''}
+
+function goPage(name){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('.nav-btn, .dock-btn').forEach(x=>x.classList.toggle('active',x.dataset.page===name));
+  window.scrollTo(0,0);
+}
+
+function showHomeTab(which,btn){
+  document.getElementById('homeProfiles').style.display=which==='profiles'?'block':'none';
+  document.getElementById('homeFuture').style.display=which==='future'?'block':'none';
+  document.querySelectorAll('#page-home .tab').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function openModal(id){
+  document.getElementById(id).classList.add('show');
+  if(id==='photoModal') updatePhotoLivePreview();
+}
 function closeModal(id){document.getElementById(id).classList.remove('show')}
 function chooseImage(id){document.getElementById(id).click()}
 
 async function saveSingleImage(e,key){
   const f=e.target.files[0];if(!f)return;
   e.target.value='';
-  const maxDim = key === 'couplePhotoData' ? 960 : 520;
-  const dataUrl = await shrinkImage(f, maxDim, 0.72);
+  const maxDim = key === 'couplePhotoData' ? 1120 : 640;
+  const dataUrl = await shrinkImage(f, maxDim, 0.76);
   await save(key, dataUrl);
   renderImages();
+  showToast('Photo updated');
 }
 
-function renderImages(){[['couplePhotoData','couplePhotoView'],['kokoePhotoData','kokoePhotoView'],['thelPhotoData','thelPhotoView']].forEach(([k,id])=>{const el=document.getElementById(id);if(records[k]){el.src=records[k];el.style.display='block';el.classList.remove('placeholder')}else{el.removeAttribute('src');el.style.display=id==='couplePhotoView'?'none':'block';el.classList.add('placeholder');if(id!=='couplePhotoView')el.alt='Add a photo'}})}
-function renderProfile(who){const p=records[who+'Profile']||{};const labels=[['Birth Date',p.birth||'Add your birth date'],['Favourite Color',p.color||'Add your favourite colour'],['Favourite Food',p.food||'Add your favourite food'],['What you like most',p.like||'Add a little detail'],['What you dislike most',p.unlike||'Add a little detail']];document.getElementById(who+'Fields').innerHTML=labels.map(([a,b])=>`<div class="field"><small>${a}</small><span>${escapeHTML(b)}</span></div>`).join('')}
+async function clearSingleImage(key){
+  const ok=await askConfirm('Remove photo?','This photo will be removed from your world.','Remove');
+  if(!ok)return;
+  await removeKey(key);
+  renderImages();
+  showToast('Photo removed');
+}
+
+function renderMood(){
+  const m=records.mood||defaults.mood;
+  document.getElementById('moodBadge').innerHTML=SVG_HEART_SM+' '+escapeHTML(m.tag||'Missing you');
+  document.getElementById('moodNote').textContent=m.note||'Tap Set Vibe to share a little feeling';
+}
+document.getElementById('moodForm').onsubmit=async e=>{
+  e.preventDefault();
+  await save('mood',{tag:moodSelect.value,note:moodText.value.trim()});
+  renderMood();
+  e.target.reset();
+  closeModal('moodModal');
+  showToast('Vibe updated');
+};
+
+function renderImages(){
+  const cImg=document.getElementById('couplePhotoView'), cPh=document.getElementById('couplePlaceholder'), cRem=document.getElementById('removeCoupleBtn');
+  if(records.couplePhotoData){
+    cImg.src=records.couplePhotoData;cImg.style.display='block';cPh.style.display='none';
+    if(cRem) cRem.style.display='inline-flex';
+  }else{
+    cImg.removeAttribute('src');cImg.style.display='none';cPh.style.display='flex';
+    if(cRem) cRem.style.display='none';
+  }
+  const userSvg='<svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+  [['kokoePhotoData','kokoeAvatarBox','removeKokoeBtn'],['thelPhotoData','thelAvatarBox','removeThelBtn']].forEach(([k,id,remId])=>{
+    const box=document.getElementById(id);
+    const rem=document.getElementById(remId);
+    if(records[k]){
+      box.innerHTML=`<img class="avatar" src="${records[k]}" alt="">`;
+      if(rem) rem.style.display='inline-flex';
+    }else{
+      box.innerHTML=`<div class="avatar-ph">${userSvg}</div>`;
+      if(rem) rem.style.display='none';
+    }
+  });
+}
+
+function renderProfile(who){
+  const p=records[who+'Profile']||{};
+  const labels=[
+    ['Birth Date',p.birth,false],
+    ['Favourite Color',p.color,false],
+    ['Favourite Food',p.food,true],
+    ['What you like most',p.like,true],
+    ['What you dislike most',p.unlike,true]
+  ];
+  document.getElementById(who+'Fields').innerHTML=labels.map(([a,b,wide])=>`<div class="field ${wide?'wide':''}"><small>${a}</small><span class="${b?'':'dim'}">${escapeHTML(b||'Add a little detail')}</span></div>`).join('');
+}
+
 function editProfile(who){const p=records[who+'Profile']||{};document.getElementById('profileWho').value=who;document.getElementById('profileModalTitle').textContent='About '+(who==='thel'?'Thel':'Kokoe');document.getElementById('pBirth').value=p.birth||'';document.getElementById('pColor').value=p.color||'';document.getElementById('pFood').value=p.food||'';document.getElementById('pLike').value=p.like||'';document.getElementById('pUnlike').value=p.unlike||'';openModal('profileModal')}
-document.getElementById('profileForm').onsubmit=async e=>{e.preventDefault();const who=document.getElementById('profileWho').value;await save(who+'Profile',{birth:pBirth.value,color:pColor.value,food:pFood.value,like:pLike.value,unlike:pUnlike.value});renderProfile(who);closeModal('profileModal')};
+document.getElementById('profileForm').onsubmit=async e=>{e.preventDefault();const who=document.getElementById('profileWho').value;await save(who+'Profile',{birth:pBirth.value,color:pColor.value,food:pFood.value,like:pLike.value,unlike:pUnlike.value});renderProfile(who);closeModal('profileModal');showToast('Profile saved')};
+
 function dateDiff(start,end){let y=end.getFullYear()-start.getFullYear(),m=end.getMonth()-start.getMonth(),d=end.getDate()-start.getDate();if(d<0){m--;const daysPrev=new Date(end.getFullYear(),end.getMonth(),0).getDate();d+=daysPrev}if(m<0){y--;m+=12}return {y,m,d}}
-function renderCounter(){const start=new Date(2026,8,12),now=new Date();const future=now<start;const end=future?start:now;const diff=dateDiff(start,end);document.getElementById('years').textContent=future?0:diff.y;document.getElementById('months').textContent=future?0:diff.m;document.getElementById('days').textContent=future?0:diff.d;document.getElementById('totalDays').textContent=future?0:Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-start)/86400000);document.getElementById('togetherLabel').textContent=future?'Our story begins in':'Together for'}
-function renderPlans(){const el=document.getElementById('futureList'),items=records.plans||[];if(!items.length){el.innerHTML='<div class="empty">Your future is full of possibilities. Add your first little plan ♡</div>';return}el.innerHTML=items.map(p=>`<div class="future-item ${p.done?'done':''}"><div><div class="future-title"><strong>${escapeHTML(p.title)}</strong></div><div class="future-meta">${p.date?new Date(p.date+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'Someday'} ${p.note?' · '+escapeHTML(p.note):''}</div></div><div style="display:flex;gap:6px;flex-shrink:0"><button class="soft" onclick="togglePlan('${p.id}')">${p.done?'Undo':'Done'}</button><button class="danger" onclick="deletePlan('${p.id}')">×</button></div></div>`).join('')}
-document.getElementById('futureForm').onsubmit=async e=>{e.preventDefault();records.plans=records.plans||[];records.plans.push({id:crypto.randomUUID(),title:futureTitle.value,date:futureDate.value,note:futureNote.value,done:false});await save('plans',records.plans);renderPlans();e.target.reset();closeModal('futureModal')};
+function renderCounter(){
+  const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const future=today<START_DATE;
+  const end=future?START_DATE:today;
+  const diff=dateDiff(START_DATE,end);
+  const total=future?0:Math.floor((today-START_DATE)/86400000);
+  document.getElementById('years').textContent=future?0:diff.y;
+  document.getElementById('months').textContent=future?0:diff.m;
+  document.getElementById('days').textContent=future?0:diff.d;
+  document.getElementById('totalDays').textContent=total;
+  document.getElementById('togetherLabel').textContent=future?'Our story begins in':'Together for';
+
+  const targets=[30,50,100,200,365];
+  const mEl=document.getElementById('milestonesGrid');
+  if(mEl){
+    mEl.innerHTML=targets.map(t=>{
+      const reached=!future && total>=t;
+      const left=future?Math.ceil((START_DATE-today)/86400000)+t:Math.max(0,t-total);
+      return `<div class="m-card ${reached?'reached':''}"><div><strong>${t} Days</strong><div class="future-meta">${reached?'Milestone reached':left+' days to go'}</div></div><span class="m-tag">${reached?'Reached':'Upcoming'}</span></div>`;
+    }).join('');
+  }
+}
+
+function renderPlans(){
+  const el=document.getElementById('futureList'),items=records.plans||[];
+  if(!items.length){el.innerHTML='<div class="empty">Your future is full of possibilities. Add your first little plan.</div>';return}
+  const checkSvg='<svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
+  const trashSvg='<svg class="ico ico-sm" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
+  el.innerHTML=items.map(p=>`<div class="future-item ${p.done?'done':''}"><div><div class="future-title"><strong>${escapeHTML(p.title)}</strong></div><div class="future-meta">${p.date?new Date(p.date+'T00:00:00').toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'}):'Someday'} ${p.note?' · '+escapeHTML(p.note):''}</div></div><div style="display:flex;gap:6px;flex-shrink:0"><button class="soft sm" onclick="togglePlan('${p.id}')">${p.done?'Undo':checkSvg+' Done'}</button><button class="danger sm icon-btn" onclick="deletePlan('${p.id}')" aria-label="Delete">${trashSvg}</button></div></div>`).join('');
+}
+document.getElementById('futureForm').onsubmit=async e=>{e.preventDefault();records.plans=records.plans||[];records.plans.push({id:crypto.randomUUID(),title:futureTitle.value,date:futureDate.value,note:futureNote.value,done:false});await save('plans',records.plans);renderPlans();e.target.reset();closeModal('futureModal');showToast('Plan added')};
 async function togglePlan(id){const p=(records.plans||[]).find(x=>x.id===id);if(p){p.done=!p.done;await save('plans',records.plans);renderPlans()}}
-async function deletePlan(id){if(!confirm('Delete this future plan?'))return;records.plans=(records.plans||[]).filter(x=>x.id!==id);await save('plans',records.plans);renderPlans()}
-async function newAlbum(){const name=prompt('What would you like to call this album?');if(!name||!name.trim())return;const desc=prompt('A little description (optional):')||'';const a={id:crypto.randomUUID(),name:name.trim(),desc,created:new Date().toISOString()};records.albums=records.albums||[];records.albums.push(a);await save('albums',records.albums);renderAlbums()}
-function renderAlbums(){const el=document.getElementById('albumGrid'),albs=records.albums||[];if(!albs.length){el.innerHTML='<div class="empty">Create your first album to start collecting memories ♡</div>';return}el.innerHTML=albs.map(a=>{const pics=records['photos_'+a.id]||[];const cover=pics[0]?.image||'';return `<div class="album-card"><button class="album-open" onclick="openAlbum('${a.id}')"><img class="album-cover" src="${cover}" alt=""><strong>${escapeHTML(a.name)}</strong><small>${pics.length} memories · ${escapeHTML(a.desc||'A little collection of us')}</small></button><button class="danger album-delete" onclick="deleteAlbum('${a.id}')">Delete album</button></div>`}).join('')}
-async function deleteAlbum(id){const album=(records.albums||[]).find(x=>x.id===id);if(!album)return;if(!confirm('Delete the album "'+album.name+'" and all photos inside it? This cannot be undone.'))return;records.albums=(records.albums||[]).filter(x=>x.id!==id);await save('albums',records.albums);await removeKey('photos_'+id);if(currentAlbum===id)closeAlbum();renderAlbums()}
-function openAlbum(id){currentAlbum=id;const a=(records.albums||[]).find(x=>x.id===id);if(!a)return;document.getElementById('albumGrid').style.display='none';document.getElementById('albumDetail').style.display='block';document.getElementById('albumTitle').textContent=a.name;renderPhotos()}
-function closeAlbum(){currentAlbum=null;document.getElementById('albumGrid').style.display='grid';document.getElementById('albumDetail').style.display='none'}
-document.getElementById('albumForm').onsubmit=async e=>{e.preventDefault();records.albums=records.albums||[];records.albums.push({id:crypto.randomUUID(),name:albumName.value.trim(),desc:albumDesc.value,created:new Date().toISOString()});await save('albums',records.albums);renderAlbums();e.target.reset();closeModal('albumModal')};
-function renderPhotos(){const el=document.getElementById('photoGrid'),pics=records['photos_'+currentAlbum]||[];if(!pics.length){el.innerHTML='<div class="empty">No photos in this album yet. Add your first memory ♡</div>';return}el.innerHTML=pics.map((p,i)=>`<div class="polaroid" style="--tilt:${i%2===0?'-1deg':'1deg'}"><img src="${p.image}" alt="Memory"><div class="polaroid-note" style="font-family:'${p.font||'Allura'}'">${escapeHTML(p.note||'A little moment with you ♡')}</div><div class="photo-actions"><button class="soft" onclick="downloadPhoto('${p.id}')">↓ Save photo</button><button class="danger" onclick="deletePhoto('${p.id}')">Delete</button></div></div>`).join('')}
+async function deletePlan(id){const ok=await askConfirm('Delete plan?','Remove this plan from your future list?');if(!ok)return;records.plans=(records.plans||[]).filter(x=>x.id!==id);await save('plans',records.plans);renderPlans();showToast('Plan deleted')}
+
+/* Custom Album Cover Photo */
+function pickAlbumCover(albumId){
+  coverTargetAlbumId = albumId;
+  document.getElementById('albumCoverInput').click();
+}
+async function handleCustomAlbumCover(e){
+  const f=e.target.files[0];
+  e.target.value='';
+  if(!f || !coverTargetAlbumId) return;
+  showToast('Updating album cover…');
+  const dataUrl = await shrinkImage(f, 960, 0.76);
+  records.albums = (records.albums||[]).map(a => a.id === coverTargetAlbumId ? {...a, customCover: dataUrl} : a);
+  await save('albums', records.albums);
+  renderAlbums();
+  showToast('Album cover updated');
+}
+
+function renderAlbums(){
+  const el=document.getElementById('albumGrid'),albs=records.albums||[];
+  if(!albs.length){el.innerHTML='<div class="empty">Create your first album to start collecting memories.</div>';return}
+  const imgSvg='<svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3" ry="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>';
+  const camSvg='<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+  el.innerHTML=albs.map(a=>{
+    const pics=records['photos_'+a.id]||[];
+    const cover=a.customCover || pics[0]?.image || '';
+    return `<div class="album-card">
+      <button class="album-open" onclick="openAlbum('${a.id}')">
+        ${cover?`<img class="album-cover" src="${cover}" alt="">`:`<div class="album-cover-ph">${imgSvg}</div>`}
+        <strong>${escapeHTML(a.name)}</strong>
+        <small>${pics.length} memories · ${escapeHTML(a.desc||'A little collection of us')}</small>
+      </button>
+      <div class="album-actions-row">
+        <button class="soft sm" onclick="pickAlbumCover('${a.id}')">${camSvg} Cover</button>
+        <button class="danger sm" onclick="deleteAlbum('${a.id}')">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function deleteAlbum(id){
+  const album=(records.albums||[]).find(x=>x.id===id);if(!album)return;
+  const ok=await askConfirm('Delete album?','Delete "'+album.name+'" and all photos inside it? This cannot be undone.');
+  if(!ok)return;
+  records.albums=(records.albums||[]).filter(x=>x.id!==id);
+  await save('albums',records.albums);
+  await removeKey('photos_'+id);
+  if(currentAlbum===id)closeAlbum();
+  renderAlbums();
+  showToast('Album deleted');
+}
+function openAlbum(id){currentAlbum=id;const a=(records.albums||[]).find(x=>x.id===id);if(!a)return;document.getElementById('albumsSection').style.display='none';document.getElementById('albumDetail').style.display='block';document.getElementById('albumTitle').textContent=a.name;renderPhotos()}
+function closeAlbum(){currentAlbum=null;document.getElementById('albumsSection').style.display='block';document.getElementById('albumDetail').style.display='none'}
+document.getElementById('albumForm').onsubmit=async e=>{e.preventDefault();records.albums=records.albums||[];records.albums.push({id:crypto.randomUUID(),name:albumName.value.trim(),desc:albumDesc.value,created:new Date().toISOString()});await save('albums',records.albums);renderAlbums();e.target.reset();closeModal('albumModal');showToast('Album created')};
+
+/* 5 Font Styles & Live Preview */
+function resolveCaptionFont(f){
+  switch(f){
+    case 'Playfair Display':
+    case 'Cormorant Garamond':
+      return {fam:"'Playfair Display','Noto Sans Myanmar',serif", sz:'16px', st:'normal', wt:'600'};
+    case 'Instrument Serif':
+      return {fam:"'Instrument Serif','Playfair Display','Noto Sans Myanmar',serif", sz:'21px', st:'italic', wt:'400'};
+    case 'Inter':
+    case 'Plus Jakarta Sans':
+      return {fam:"'Inter','Noto Sans Myanmar',sans-serif", sz:'14px', st:'normal', wt:'500'};
+    case 'JetBrains Mono':
+      return {fam:"'JetBrains Mono','Noto Sans Myanmar',monospace", sz:'13px', st:'normal', wt:'400'};
+    case 'Caveat':
+    default:
+      return {fam:"'Caveat','Noto Sans Myanmar',cursive", sz:'21px', st:'normal', wt:'600'};
+  }
+}
+
+function applyPreviewStyle(el, text, fontKey){
+  if(!el) return;
+  const cf = resolveCaptionFont(fontKey);
+  el.style.fontFamily = cf.fam;
+  el.style.fontSize = cf.sz;
+  el.style.fontStyle = cf.st;
+  el.style.fontWeight = cf.wt;
+  el.textContent = text || 'A little moment with you';
+}
+
+function updatePhotoLivePreview(){
+  applyPreviewStyle(
+    document.getElementById('photoLivePreview'),
+    document.getElementById('photoNote').value,
+    document.getElementById('photoFont').value
+  );
+}
+
+function updateEditLivePreview(){
+  applyPreviewStyle(
+    document.getElementById('editPhotoLivePreview'),
+    document.getElementById('editPhotoNote').value,
+    document.getElementById('editPhotoFont').value
+  );
+}
+
+function openEditPhoto(photoId){
+  const pics = records['photos_'+currentAlbum] || [];
+  const p = pics.find(x => x.id === photoId);
+  if(!p) return;
+  document.getElementById('editPhotoId').value = p.id;
+  document.getElementById('editPhotoNote').value = p.note || '';
+  const sel = document.getElementById('editPhotoFont');
+  const validVals = ['Caveat','Playfair Display','Instrument Serif','Inter','JetBrains Mono'];
+  sel.value = validVals.includes(p.font) ? p.font : 'Caveat';
+  openModal('editPhotoModal');
+  updateEditLivePreview();
+}
+
+document.getElementById('editPhotoForm').onsubmit=async e=>{
+  e.preventDefault();
+  if(!currentAlbum) return;
+  const pid = document.getElementById('editPhotoId').value;
+  const newNote = document.getElementById('editPhotoNote').value;
+  const newFont = document.getElementById('editPhotoFont').value;
+  const k = 'photos_' + currentAlbum;
+  records[k] = (records[k]||[]).map(p => p.id === pid ? {...p, note: newNote, font: newFont} : p);
+  await save(k, records[k]);
+  renderPhotos();
+  closeModal('editPhotoModal');
+  showToast('Note & font updated');
+};
+
+function renderPhotos(){
+  const el=document.getElementById('photoGrid'),pics=records['photos_'+currentAlbum]||[];
+  if(!pics.length){el.innerHTML='<div class="empty">No photos in this album yet. Add your first memory.</div>';return}
+  const dlSvg='<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+  const editSvg='<svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
+  el.innerHTML=pics.map((p,i)=>{
+    const cf=resolveCaptionFont(p.font);
+    return `<div class="polaroid">
+      <img src="${p.image}" alt="Memory" onclick="openLightbox(${i})">
+      <div class="polaroid-note" style="font-family:${cf.fam};font-size:${cf.sz};font-style:${cf.st};font-weight:${cf.wt}">${escapeHTML(p.note||'A little moment with you')}</div>
+      <div class="photo-actions">
+        <button class="soft sm" onclick="openEditPhoto('${p.id}')">${editSvg} Edit</button>
+        <button class="soft sm" onclick="downloadPhoto('${p.id}')">${dlSvg} Save</button>
+        <button class="danger sm" onclick="deletePhoto('${p.id}')">Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function openLightbox(idx){
+  const pics=records['photos_'+currentAlbum]||[];
+  if(!pics.length)return;
+  lbIndex=(idx+pics.length)%pics.length;
+  const p=pics[lbIndex];
+  const cf=resolveCaptionFont(p.font);
+  document.getElementById('lbImg').src=p.image;
+  const cap=document.getElementById('lbCap');
+  cap.style.fontFamily=cf.fam;
+  cap.style.fontStyle=cf.st;
+  cap.textContent=p.note||'A little moment with you';
+  document.getElementById('lightbox').classList.add('show');
+}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('show')}
+function stepLightbox(delta){
+  const pics=records['photos_'+currentAlbum]||[];
+  if(!pics.length)return;
+  openLightbox(lbIndex+delta);
+}
+function downloadCurrentLightbox(){
+  const pics=records['photos_'+currentAlbum]||[];
+  const p=pics[lbIndex];
+  if(p) downloadPhoto(p.id);
+}
 
 document.getElementById('photoForm').onsubmit=async e=>{
   e.preventDefault();
   const f=photoFile.files[0];if(!f||!currentAlbum)return;
   const noteVal=photoNote.value,fontVal=photoFont.value,albId=currentAlbum;
   e.target.reset();closeModal('photoModal');
-  const dataUrl=await shrinkImage(f, 960, 0.72);
+  showToast('Saving memory…');
+  const dataUrl=await shrinkImage(f, 1120, 0.76);
   const pics=records['photos_'+albId]||[];
   pics.push({id:crypto.randomUUID(),image:dataUrl,note:noteVal,font:fontVal});
   await save('photos_'+albId,pics);
   if(currentAlbum===albId)renderPhotos();
   renderAlbums();
+  showToast('Memory saved');
 };
-
 async function downloadPhoto(id){const pics=records['photos_'+currentAlbum]||[],p=pics.find(x=>x.id===id);if(!p)return;const a=document.createElement('a');a.href=p.image;const mime=(p.image.match(/^data:([^;]+)/)||[])[1]||'image/jpeg';const ext=mime.includes('png')?'png':mime.includes('webp')?'webp':mime.includes('gif')?'gif':'jpg';a.download='thel-kokoe-memory-'+id+'.'+ext;document.body.appendChild(a);a.click();a.remove()}
-async function deletePhoto(id){if(!confirm('Delete this photo from the album?'))return;const k='photos_'+currentAlbum;records[k]=(records[k]||[]).filter(x=>x.id!==id);await save(k,records[k]);renderPhotos();renderAlbums()}
-document.getElementById('letterForm').onsubmit=async e=>{e.preventDefault();records.letters=records.letters||[];records.letters.unshift({id:crypto.randomUUID(),from:letterFrom.value,to:letterTo.value,body:letterBody.value,created:new Date().toISOString()});await save('letters',records.letters);renderLetters();e.target.reset();closeModal('letterModal')};
-function renderLetters(){const el=document.getElementById('letterList'),lets=records.letters||[];if(!lets.length){el.innerHTML='<div class="empty">No letters yet. Leave a message for the day one of you needs it most ♡</div>';return}el.innerHTML=lets.map(l=>`<article class="letter"><div class="letter-to">A note from ${escapeHTML(l.from)} to ${escapeHTML(l.to)}</div><div class="letter-body">${escapeHTML(l.body)}</div><div class="letter-date">${new Date(l.created).toLocaleString()}</div><button class="danger" style="margin-top:10px" onclick="deleteLetter('${l.id}')">Delete letter</button></article>`).join('')}
-async function deleteLetter(id){if(!confirm('Delete this letter?'))return;records.letters=(records.letters||[]).filter(x=>x.id!==id);await save('letters',records.letters);renderLetters()}
+async function deletePhoto(id){const ok=await askConfirm('Delete photo?','Remove this memory from the album?');if(!ok)return;const k='photos_'+currentAlbum;records[k]=(records[k]||[]).filter(x=>x.id!==id);await save(k,records[k]);renderPhotos();renderAlbums();showToast('Photo deleted')}
+
+document.getElementById('letterForm').onsubmit=async e=>{e.preventDefault();records.letters=records.letters||[];records.letters.unshift({id:crypto.randomUUID(),from:letterFrom.value,to:letterTo.value,body:letterBody.value,created:new Date().toISOString()});await save('letters',records.letters);renderLetters();e.target.reset();closeModal('letterModal');showToast('Letter left')};
+function renderLetters(){const el=document.getElementById('letterList'),lets=records.letters||[];if(!lets.length){el.innerHTML='<div class="empty">No letters yet. Leave a message for the day one of you needs it most.</div>';return}el.innerHTML=lets.map(l=>`<article class="letter"><div class="letter-head"><div class="letter-to">From ${escapeHTML(l.from)} to ${escapeHTML(l.to)}</div><div class="letter-date">${new Date(l.created).toLocaleString()}</div></div><div class="letter-body">${escapeHTML(l.body)}</div><button class="danger sm" onclick="deleteLetter('${l.id}')">Delete letter</button></article>`).join('')}
+async function deleteLetter(id){const ok=await askConfirm('Delete letter?','Delete this letter permanently?');if(!ok)return;records.letters=(records.letters||[]).filter(x=>x.id!==id);await save('letters',records.letters);renderLetters();showToast('Letter deleted')}
+
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderAll(){renderImages();renderProfile('kokoe');renderProfile('thel');renderCounter();renderPlans();renderAlbums();renderLetters()}
+function renderAll(){renderImages();renderMood();renderProfile('kokoe');renderProfile('thel');renderCounter();renderPlans();renderAlbums();renderLetters()}
+
+document.getElementById('ambient')?.remove();
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeLightbox();document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'))}
+  if(document.getElementById('lightbox').classList.contains('show')){
+    if(e.key==='ArrowLeft')stepLightbox(-1);
+    if(e.key==='ArrowRight')stepLightbox(1);
+  }
+});
 
 Object.assign(window, {
   unlock, lockAgain, goPage, showHomeTab, openModal, closeModal,
-  chooseImage, saveSingleImage, editProfile, togglePlan, deletePlan,
-  newAlbum, deleteAlbum, openAlbum, closeAlbum, downloadPhoto,
-  deletePhoto, deleteLetter
+  chooseImage, saveSingleImage, clearSingleImage, toggleTheme,
+  editProfile, togglePlan, deletePlan, pickAlbumCover, handleCustomAlbumCover,
+  deleteAlbum, openAlbum, closeAlbum, openEditPhoto, updatePhotoLivePreview,
+  updateEditLivePreview, openLightbox, closeLightbox, stepLightbox,
+  downloadCurrentLightbox, downloadPhoto, deletePhoto, deleteLetter,
+  resolveConfirm
 });
+
+
+(function mountBgHearts(){
+  const box = document.getElementById('bgHearts');
+  if(!box) return;
+  const items = [
+    {left:'6%',  size:18, dur:'17s', del:'-2s'},
+    {left:'15%', size:26, dur:'22s', del:'-9s'},
+    {left:'24%', size:15, dur:'16s', del:'-5s'},
+    {left:'35%', size:22, dur:'20s', del:'-13s'},
+    {left:'46%', size:17, dur:'18s', del:'-7s'},
+    {left:'58%', size:28, dur:'24s', del:'-11s'},
+    {left:'69%', size:16, dur:'17s', del:'-4s'},
+    {left:'79%', size:24, dur:'21s', del:'-15s'},
+    {left:'88%', size:19, dur:'19s', del:'-6s'},
+    {left:'94%', size:15, dur:'16s', del:'-10s'}
+  ];
+  const svgHeart = '<svg style="width:100%;height:100%;fill:currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+  box.innerHTML = items.map(it =>
+    `<span class="bg-heart" style="left:${it.left};width:${it.size}px;height:${it.size}px;animation-duration:${it.dur};animation-delay:${it.del}">${svgHeart}</span>`
+  ).join('');
+})();
 
 init();
 </script>
